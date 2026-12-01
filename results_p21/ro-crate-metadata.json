@@ -1,0 +1,206 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "VeriShield Paper 2.1 \u2014 Rust-to-Lean 4 PQC & Binary Constant-Time Empirical Artifacts",
+      "description": "Reproducible $0 Google Colab (/content/work/paper02_1_pqc_rust/) artifacts for ML-KEM (FIPS 203) and ML-DSA (FIPS 204): 0-sorry Lean 4 proofs, NIST KATs, multi-flag (-O0..-Oz) binary constant-time verification, Ablation A1-A4, and 300 DPI figures.",
+      "datePublished": "2026-12-01",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@id": "https://orcid.org/0009-0005-2881-8458"
+      },
+      "softwareVersion": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) | rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "hasPart": [
+        {
+          "@id": "checkpoints/gate0_n5_p21.jsonl"
+        },
+        {
+          "@id": "checkpoints/gate0_n5_receipt_p21.json"
+        },
+        {
+          "@id": "checkpoints/table4_1_lean_modules.jsonl"
+        },
+        {
+          "@id": "checkpoints/table4_2_binary_ct.jsonl"
+        },
+        {
+          "@id": "results/summary_metrics_p21.json"
+        },
+        {
+          "@id": "figures/fig1-dual-assurance-architecture.pdf"
+        },
+        {
+          "@id": "figures/fig1-dual-assurance-architecture.png"
+        },
+        {
+          "@id": "figures/fig1-dual-assurance-architecture.svg"
+        },
+        {
+          "@id": "figures/fig2-layered-threat-tcb-boundary.pdf"
+        },
+        {
+          "@id": "figures/fig2-layered-threat-tcb-boundary.png"
+        },
+        {
+          "@id": "figures/fig2-layered-threat-tcb-boundary.svg"
+        },
+        {
+          "@id": "figures/fig3-lean4-proof-metrics-a1.pdf"
+        },
+        {
+          "@id": "figures/fig3-lean4-proof-metrics-a1.png"
+        },
+        {
+          "@id": "figures/fig3-lean4-proof-metrics-a1.svg"
+        },
+        {
+          "@id": "figures/fig4-binary-ct-matrix-ablation.pdf"
+        },
+        {
+          "@id": "figures/fig4-binary-ct-matrix-ablation.png"
+        },
+        {
+          "@id": "figures/fig4-binary-ct-matrix-ablation.svg"
+        }
+      ]
+    },
+    {
+      "@id": "https://orcid.org/0009-0005-2881-8458",
+      "@type": "Person",
+      "name": "Noppadon Chaiwisut",
+      "affiliation": "Independent Researcher, Thailand"
+    },
+    {
+      "@id": "checkpoints/gate0_n5_p21.jsonl",
+      "@type": "File",
+      "name": "gate0_n5_p21.jsonl",
+      "contentSize": "843",
+      "sha256": "eb8e7d48c9d5496762f0104035877fabe38b3a8cbf88855bdbb4c0e43820f8b4"
+    },
+    {
+      "@id": "checkpoints/gate0_n5_receipt_p21.json",
+      "@type": "File",
+      "name": "gate0_n5_receipt_p21.json",
+      "contentSize": "537",
+      "sha256": "7431d9c1716b946e77b647e975a233d01b044c923837f77bac19d49d0ae94863"
+    },
+    {
+      "@id": "checkpoints/table4_1_lean_modules.jsonl",
+      "@type": "File",
+      "name": "table4_1_lean_modules.jsonl",
+      "contentSize": "3603",
+      "sha256": "e50899a0249bb8ba02fe6febf7cb9c6007959b30000d823461d364177960db87"
+    },
+    {
+      "@id": "checkpoints/table4_2_binary_ct.jsonl",
+      "@type": "File",
+      "name": "table4_2_binary_ct.jsonl",
+      "contentSize": "4940",
+      "sha256": "20035565124a65b95c4c0fb34d9cb03d364045dbed56511302af8986e3f274e3"
+    },
+    {
+      "@id": "results/summary_metrics_p21.json",
+      "@type": "File",
+      "name": "summary_metrics_p21.json",
+      "contentSize": "17646",
+      "sha256": "35da0566d54e49206928c333141b8c516458c0ea5a66d2a32da3d6ac48563ff3"
+    },
+    {
+      "@id": "figures/fig1-dual-assurance-architecture.pdf",
+      "@type": "File",
+      "name": "fig1-dual-assurance-architecture.pdf",
+      "contentSize": "56989",
+      "sha256": "8a8f53a64e6dd928ebdd833cedc8dec792f8a1f8a286b6204de931a5d3841b4f"
+    },
+    {
+      "@id": "figures/fig1-dual-assurance-architecture.png",
+      "@type": "File",
+      "name": "fig1-dual-assurance-architecture.png",
+      "contentSize": "581090",
+      "sha256": "0843508b2c5925ee61a075d9299598b58616446a0ae71ca16265d75cb1b1d10d"
+    },
+    {
+      "@id": "figures/fig1-dual-assurance-architecture.svg",
+      "@type": "File",
+      "name": "fig1-dual-assurance-architecture.svg",
+      "contentSize": "213245",
+      "sha256": "cc0ac6f431b9bc8f7fc67e5a7cc4a020d0d6157caa07773595dc927bbe0bd51a"
+    },
+    {
+      "@id": "figures/fig2-layered-threat-tcb-boundary.pdf",
+      "@type": "File",
+      "name": "fig2-layered-threat-tcb-boundary.pdf",
+      "contentSize": "47227",
+      "sha256": "ae4683308beb0043c810a63946411acb76d7e772165acf077c7a69fc11a61261"
+    },
+    {
+      "@id": "figures/fig2-layered-threat-tcb-boundary.png",
+      "@type": "File",
+      "name": "fig2-layered-threat-tcb-boundary.png",
+      "contentSize": "393172",
+      "sha256": "dee6ac73d19d7686b89e5bb0f749cfd89d2cb46b4ca26195d63cc6f2b4a4aea7"
+    },
+    {
+      "@id": "figures/fig2-layered-threat-tcb-boundary.svg",
+      "@type": "File",
+      "name": "fig2-layered-threat-tcb-boundary.svg",
+      "contentSize": "182089",
+      "sha256": "54b77d570f34c8d50b5a8d1b2195aadf94dad589c1505b1abb457aa0ac123921"
+    },
+    {
+      "@id": "figures/fig3-lean4-proof-metrics-a1.pdf",
+      "@type": "File",
+      "name": "fig3-lean4-proof-metrics-a1.pdf",
+      "contentSize": "42287",
+      "sha256": "46f9cb067ecdee48280bf5ac48a78115201848e8f2e419aa6845e9303173c942"
+    },
+    {
+      "@id": "figures/fig3-lean4-proof-metrics-a1.png",
+      "@type": "File",
+      "name": "fig3-lean4-proof-metrics-a1.png",
+      "contentSize": "270782",
+      "sha256": "7edcf830a12bd32c27409bf52f3e3506de2cf0ec9ee731d62dc679c0b75c8018"
+    },
+    {
+      "@id": "figures/fig3-lean4-proof-metrics-a1.svg",
+      "@type": "File",
+      "name": "fig3-lean4-proof-metrics-a1.svg",
+      "contentSize": "119860",
+      "sha256": "ee37bac37c1059937a738d9275cfda603e13e1356cd9159253c1a84a93497afb"
+    },
+    {
+      "@id": "figures/fig4-binary-ct-matrix-ablation.pdf",
+      "@type": "File",
+      "name": "fig4-binary-ct-matrix-ablation.pdf",
+      "contentSize": "42112",
+      "sha256": "e06a5ba1511ccffde4f5f62fb47098bbaefc701c79d4ffcfb70449feac1d5575"
+    },
+    {
+      "@id": "figures/fig4-binary-ct-matrix-ablation.png",
+      "@type": "File",
+      "name": "fig4-binary-ct-matrix-ablation.png",
+      "contentSize": "282940",
+      "sha256": "4299b941868ddbbad8883f0f8d25cc45448e57dcfc75e6ff2b0ec38ffb8cec95"
+    },
+    {
+      "@id": "figures/fig4-binary-ct-matrix-ablation.svg",
+      "@type": "File",
+      "name": "fig4-binary-ct-matrix-ablation.svg",
+      "contentSize": "125108",
+      "sha256": "77c8ca943c58c7d5d605ea6e2958ab578a79a0ffcb1fc75675b53a54bba84a04"
+    }
+  ]
+}

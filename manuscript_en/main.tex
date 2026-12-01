@@ -1,0 +1,369 @@
+% VeriShield Paper 2.1 -- Two-Column Publication-Ready English LaTeX (Step 4B)
+% Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex (Google Colab / Overleaf)
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage[top=0.70in,bottom=0.72in,left=0.72in,right=0.72in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsfonts,stmaryrd}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!65!black,
+  pdftitle={Formally Verified Post-Quantum Cryptography via Rust-to-Lean 4 and Constant-Time Assurance: A Case Study on ML-KEM and ML-DSA},
+  pdfauthor={Noppadon Chaiwisut (ORCID: 0009-0005-2881-8458)}
+]{hyperref}
+
+\graphicspath{{../results_p21/figures/}{figures/}}
+\setlength{\columnsep}{0.25in}
+\setlength{\headheight}{13pt}
+\emergencystretch=1.5em
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\renewcommand{\textfraction}{0.10}
+\setcounter{dbltopnumber}{2}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{VeriShield --- Paper 2.1: Rust-to-Lean~4 PQC \& Binary Constant-Time Assurance}}
+\fancyhead[R]{\small\textit{Open Preprint (CC BY 4.0)}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\textbf{Formally Verified Post-Quantum Cryptography via Rust-to-Lean~4 and Constant-Time Assurance: A Case Study on ML-KEM and ML-DSA}}
+
+\author{
+  \textbf{Noppadon Chaiwisut} \\
+  Independent Researcher, Thailand \\
+  ORCID: \href{https://orcid.org/0009-0005-2881-8458}{\texttt{0009-0005-2881-8458}}
+}
+
+\date{December 1, 2026 \quad|\quad Version 1.0 (Step 4B Publication-Ready English Edition)}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+% Lock canonical BibTeX ordering [1]--[47] matching paper-02-pqc-crypto.md and main_th.tex 1-to-1
+\nocite{nist2024fips203,nist2024fips204,nist2024fips205,alagic2025ir8545,alagic2025sp800227,moody2026ir8547,demoura2021lean4,ho2022aeneas,ho2024soundborrow,ho2025charon,ho2026symcrypt,carneiro2026lean4lean,boving2025bvdecide,bhargavan2025hax,bhargavan2025ccs,spitters2026catcrypt,kobeissi2026theatre,kobeissi2026facade,chaudhuri2026alphaproof,almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline,hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear,iskander2026barrett,gupta2026nttfault,bond2017vale,fromherz2019vale,zinzindohoue2017hacl,protzenko2020evercrypt,cauligi2019fact,almeida2016ctverif,reparaz2017dudect,daniel2020binsecrel,shivakumar2023spectrev1,geimer2023systematic,chen2024gofetch,bernstein2025kyberslash,zhang2025ctllvm,schneider2025breakingbad,geimer2026funflags,adjonyo2025pqdss,arranzolmos2026decompiling,lee2026ctkat,blain2026hintweight}
+
+\begingroup
+\renewcommand\thefootnote{}\footnote{\noindent\textbf{Grounding \& Reproducibility:} Executed on \texttt{Lean~4.36.0} (\texttt{611c117bfaf7}) and \texttt{rustc~1.100.1} inside Google Colab Local-NVMe (\texttt{/content/work/paper02\_\allowbreak 1\_\allowbreak pqc\_\allowbreak rust/}, \$0 budget, 5/5 Gate-0 pass in 3.44~s) and packaged as \texttt{RO-Crate~1.1} + \texttt{SHA256SUMS.txt} (\texttt{17/17 PASS}). License: \texttt{CC BY 4.0}.}
+\addtocounter{footnote}{-1}
+\endgroup
+
+\begin{abstract}
+\small
+The finalization of NIST post-quantum cryptography (PQC) standards---FIPS~203 (ML-KEM), FIPS~204 (ML-DSA), and FIPS~205 (SLH-DSA)---in August 2024~\cite{nist2024fips203,nist2024fips204,nist2024fips205}, followed by the October 2026 final release of NIST~IR~8547 deprecating all quantum-vulnerable public-key algorithms across every key size after 2030 and disallowing them after 2035~\cite{moody2026ir8547}, has accelerated global PQC library deployment. Yet empirical security incidents during 2024--2026---secret-dependent division timing leaks in KyberSlash~\cite{bernstein2025kyberslash}, ML-DSA \texttt{decompose} division leaks (\texttt{RUSTSEC-2025-0144} / \texttt{CVE-2026-22705}), systematic compiler-induced constant-time regressions across LLVM and GCC~\cite{schneider2025breakingbad,geimer2026funflags}, and proof-coverage and axiom gaps (\textquotedblleft Verification Theatre\textquotedblright)~\cite{kobeissi2026theatre,kobeissi2026facade}---demonstrate a persistent assurance chasm between source-level functional proofs and binary-level side-channel resistance. Within the explicit software-observable operand-dependent timing model ($\mathcal{L}_{\text{CT-Div}}$), we present a \textbf{Dual-Assurance Verification Framework} targeting portable \texttt{\#![no\_std]}, \texttt{\#![forbid(unsafe\_code)]} Safe Rust ML-KEM-768 and ML-DSA-65 algebraic cores. Our pipeline couples deterministic \texttt{Result}-monad functional extraction into \textbf{\texttt{Lean~4}} (aligned with Charon/Aeneas, enforcing \texttt{0 sorry}, strict standard axioms $\mathcal{T}_0 = \{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}\}$, and unified external replay via \texttt{leanchecker -{}-fresh Proof\_\allowbreak Umbrella\_\allowbreak All8}) with a multi-flag (\texttt{-O0}--\texttt{-Oz}) x86-64 binary constant-time gate (\texttt{objdump -dr} + \texttt{RelBinCT\_\allowbreak x86\_\allowbreak 64}) excluding LLVM from the constant-time TCB. Executed on \texttt{Lean~4.36.0} and \texttt{rustc~1.100.1} on Google Colab Free Tier (\$0 budget; 5/5 Gate-0 checks in 3.44~s; 17/17 SHA-256 RO-Crate~1.1 artifacts), all \textbf{8/8 modules} (\textbf{553} Rust LOC, \textbf{168} generated Lean LOC, \textbf{366} proof LOC, ratio \textbf{0.66}) pass with \textbf{0 \texttt{sorry}} and 100\% $\mathcal{T}_0$ compliance in \textbf{11.832~s} (\textbf{0.526~GB} peak RAM), passing \textbf{8,493,338 / 8,493,338 (100.0\%)} NIST ACVP KAT and exhaustive $\mathbb{Z}_q$ checks plus 12/12 differential boundary checks. Hardened binaries pass \textbf{100.0\% (5/5 flags each)} for ML-KEM-768 and ML-DSA-65 (0 divisions, 0 secret branches, 0 secret memory indices; isolated \texttt{dudect} $|t| = 0.87$ and $0.85$) while catching \textbf{100.0\% (6/6 builds)} of injected positive controls. Ablations A1--A4 quantify kernel-pure vs.\ \texttt{bv\_decide} cost (0.894~s vs.\ 3.055~s; $\mathcal{T}_0$ vs.\ \texttt{a1\_\allowbreak bv\_\allowbreak caddq\_\allowbreak 16.\allowbreak \_native.\allowbreak bv\_\allowbreak decide.\allowbreak ax\_\allowbreak 1\_\allowbreak 5}), \texttt{black\_box} protection (6 vs.\ 0 branches), binary-vs.-IR FNR reduction (\textbf{12.5\% [7/8]} vs.\ \textbf{25.0\% [6/8]}, disclosing the residual 1/8 miss), and isolated-secret \texttt{dudect} false-positive elimination ($|t| = 231.91 \to 0.87$).
+\end{abstract}
+
+\par\vspace{0.6em}
+\noindent\begin{minipage}{\columnwidth}
+\small\noindent\textbf{Keywords:} Formal Verification, Post-Quantum Cryptography, Rust-to-Lean~4, Aeneas, Constant-Time Assurance, Number Theoretic Transform (NTT), ML-KEM (FIPS~203), ML-DSA (FIPS~204).
+\end{minipage}\par\vspace{0.6em}
+
+% ============================================================================
+\section{Introduction, Motivation, and Contributions}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Structural Transition Risk under NIST IR 8547}
+Public-key cryptographic infrastructure is undergoing its most consequential migration in four decades. Following the August 13, 2024 finalization of NIST FIPS~203 (ML-KEM, derived from CRYSTALS-Kyber)~\cite{nist2024fips203}, FIPS~204 (ML-DSA, derived from CRYSTALS-Dilithium)~\cite{nist2024fips204}, and FIPS~205 (SLH-DSA, derived from SPHINCS+)~\cite{nist2024fips205}, NIST selected Hamming Quasi-Cyclic (HQC) as a backup KEM in NIST~IR~8545~\cite{alagic2025ir8545} and issued KEM guidance in SP~800-227~\cite{alagic2025sp800227}. In October 2026, NIST finalized \textbf{NIST~IR~8547} (\textit{Transition to Post-Quantum Cryptography Standards})~\cite{moody2026ir8547}, deprecating all quantum-vulnerable public-key algorithms (RSA, ECDSA, EdDSA, DH, ECDH) across \textbf{every key size} after 2030 and disallowing them after 2035 to counter Harvest Now, Decrypt Later (HNDL) threats. Rapidly implementing lattice arithmetic over $R_q = \mathbb{Z}_q[X]/(X^{256}+1)$---including multi-layer Number Theoretic Transforms (NTT), rejection sampling, modular compression, and centered decomposition---creates severe correctness and side-channel transition risk.
+
+\subsection{The Source-to-Binary Assurance Chasm}
+Empirical audits during 2024--2026 expose three structural gaps that source-level functional proofs alone fail to close:
+\begin{enumerate}[leftmargin=1.25em,itemsep=0.22em]
+  \item \textbf{Compiler-Induced Variable-Latency Instructions:} \textbf{KyberSlash}~\cite{bernstein2025kyberslash} demonstrated that constant division (\texttt{/ 3329}) in \texttt{poly\_tomsg} and \texttt{poly\_compress} compiles to hardware \texttt{idiv}/\texttt{div} or \texttt{\_\_divsi3} under \texttt{-Os} or embedded targets, achieving 10/10 full key recovery (2--4~h on Raspberry Pi~2 for Kyber-512; 4~min on ARM Cortex-M4 for Kyber-768). The same failure pattern recurred in ML-DSA \texttt{decompose} (\texttt{RUSTSEC-2025-0144} / \texttt{CVE-2026-22705}) via secret-dependent division by $2\gamma_2$.
+  \item \textbf{Compiler-Broken Constant-Time Code:} Evaluating 44,604 compilation targets and 6,608 binaries from 8 cryptographic libraries across 6 architectures, Schneider et al.~\cite{schneider2025breakingbad} discovered compiler-injected secret-dependent operations in \textbf{5 of 8 libraries}---including \texttt{cmovnz}-to-\texttt{jne} reversion in formally verified HACL*---corroborating Binsec/Rel~\cite{daniel2020binsecrel} and Geimer \& Maurice~\cite{geimer2026funflags}.
+  \item \textbf{Proof-Coverage and Axiom Gaps (\textquotedblleft Verification Theatre\textquotedblright):} Independent audits by Kobeissi~\cite{kobeissi2026theatre,kobeissi2026facade} uncovered decompression-constant bugs, serialization domain restrictions ($d \le 1$), unsound AVX2 axioms, and missing ML-DSA verifier norm/hint checks in \texttt{libcrux}. Meanwhile, Microsoft Research's SymCrypt-Rust effort (16.7~KLOC Rust, 237~KLOC Lean~4)~\cite{ho2026symcrypt} explicitly places constant-time assurance outside its Lean~4 proofs.
+\end{enumerate}
+
+\subsection{Research Questions and Key Contributions}
+We investigate three research questions: \textbf{RQ1} (designing \texttt{\#![no\_std]}, \texttt{\#![forbid(unsafe\_code)]} Safe Rust ML-KEM/ML-DSA cores for 0-\texttt{sorry}, $\mathcal{T}_0$-pure Lean~4 verification), \textbf{RQ2} (efficacy and residual limits of multi-flag \texttt{-O0}--\texttt{-Oz} binary constant-time enforcement against KyberSlash, \texttt{CVE-2026-22705}, and compiler-injected branches), and \textbf{RQ3} (kernel-pure \texttt{omega} vs.\ \texttt{bv\_decide} economics and \$0 Google Colab reproducibility). Our four contributions are:
+\begin{enumerate}[leftmargin=1.25em,itemsep=0.2em]
+  \item A \textbf{Dual-Assurance Rust-to-Lean~4 \& Binary-CT Architecture} binding a single Safe Rust source to Lean~4 kernel replay and x86-64 binary auditing, explicitly excluding LLVM from the CT-TCB under $\mathcal{L}_{\text{CT-Div}}$.
+  \item \textbf{Machine-Checked Algebraic and Division-Free Proofs} across all 8 modules (553 Rust LOC, 168 generated Lean LOC, 366 proof LOC, 11.832~s, 0 \texttt{sorry}, 100\% $\mathcal{T}_0$, unified \texttt{leanchecker -{}-fresh} replay, 8,493,338/8,493,338 KATs).
+  \item A \textbf{10-System Comparative Synthesis} paired with five-tier Verification-Status Stratification, a Two-Source TCB Manifest, and a Paper-to-Artifact Traceability Table.
+  \item \textbf{Reproducible \$0 Colab Evaluation \& Ablations A1--A4} packaged as RO-Crate~1.1 (17/17 SHA-256), including transparent disclosure of the 1/8 residual false negative in Ablation~A3.
+\end{enumerate}
+
+% ============================================================================
+\section{Background and Related Work}
+\label{sec:related}
+% ============================================================================
+
+\subsection{Rust-to-Lean~4 Translation and the $\mathcal{T}_0$ Axiom Boundary}
+Rust's affine ownership discipline enables extrinsic functional translation without heap separation logic. \textbf{Aeneas}~\cite{ho2022aeneas} and \textbf{Charon}~\cite{ho2025charon} lift Rust MIR into the Low-Level Borrow Calculus (LLBC) and emit pure \texttt{Result}-monad functions, with borrow-checker soundness formalized in $\text{LLBC}^\#$~\cite{ho2024soundborrow} and scaled to \textbf{SymCrypt-Rust} (16.7~KLOC Rust, 237~KLOC Lean~4)~\cite{ho2026symcrypt}. Conversely, \textbf{hax}~\cite{bhargavan2025hax,bhargavan2025ccs} and \textbf{CatCrypt}~\cite{spitters2026catcrypt} target multi-prover and cryptographic game workflows, though \texttt{libcrux} audits~\cite{kobeissi2026theatre,kobeissi2026facade} underscore the danger of unchecked SIMD axioms and incomplete proof coverage.
+
+\textbf{Lean~4}~\cite{demoura2021lean4} isolates untrusted tactics from a small CIC kernel re-checkable by \texttt{leanchecker} and \textbf{Lean4Lean}~\cite{carneiro2026lean4lean}. While \textbf{\texttt{bv\_decide}}~\cite{boving2025bvdecide} verifies LRAT bit-blasting certificates via native reflection---introducing \texttt{Lean.ofReduceBool}/\texttt{Lean.trustCompiler}---kernel-pure verification stays within $\mathcal{T}_0 = \{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}\}$~\cite{iskander2026barrett}.
+
+\subsection{Constant-Time Contracts and NTT Verification}
+Classical constant-time (\texttt{ct-verif}~\cite{almeida2016ctverif}) forbids secret-dependent branches and memory addresses; KyberSlash~\cite{bernstein2025kyberslash} requires extending this contract to operand-dependent instruction latency. Systematic evaluations~\cite{geimer2023systematic,adjonyo2025pqdss}, \texttt{CT-LLVM}~\cite{zhang2025ctllvm}, decompilation-based analysis~\cite{arranzolmos2026decompiling}, \texttt{Binsec/Rel}~\cite{daniel2020binsecrel}, \texttt{dudect}~\cite{reparaz2017dudect}, and \texttt{CT-KAT}~\cite{lee2026ctkat} show that IR-level checks miss compiler backend drift and that statistical timing requires secret-only input isolation. NTT algebraic verification draws on CryptoLine/CoqCryptoLine/ISL~\cite{hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear} and Jasmin/EasyCrypt/Jazzline~\cite{almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline}, complementing Vale~\cite{bond2017vale,fromherz2019vale}, HACL*/EverCrypt~\cite{zinzindohoue2017hacl,protzenko2020evercrypt}, FaCT~\cite{cauligi2019fact}, and AlphaProof Code~\cite{chaudhuri2026alphaproof}. Layer-5 microarchitectural threats---GoFetch~\cite{chen2024gofetch}, Spectre~v1/RSB~\cite{shivakumar2023spectrev1}, physical NTT faults~\cite{gupta2026nttfault}, and ML-DSA Hint Weight correlation~\cite{blain2026hintweight}---remain orthogonal to software CT proofs. Table~\ref{tab:related} synthesizes 10 frontier systems against our work.
+
+\begin{table*}[t]
+\centering
+\caption{Comparative Synthesis of 10 Frontier Verified Cryptography Systems (2017--2026) vs.\ VeriShield Paper~2.1}
+\label{tab:related}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{2.3cm}L{2.3cm}L{2.6cm}L{3.1cm}Y@{}}
+\toprule
+\textbf{System (Refs)} & \textbf{Source $\to$ Prover} & \textbf{PQC Scope} & \textbf{Code / Proof Size} & \textbf{Constant-Time (CT)} & \textbf{Primary TCB} \\
+\midrule
+SymCrypt-Rust~\cite{ho2026symcrypt} & Safe Rust $\to$ Lean~4 & ML-KEM, ML-DSA, SHA-3 & 16.7K Rust; 237K Lean & Out of Lean scope (Revizor) & rustc, Charon/Aeneas, Lean, SIMD \\
+Aeneas/Charon~\cite{ho2022aeneas,ho2024soundborrow,ho2025charon} & Safe Rust $\to$ Lean/F*/Rocq & DS \& crypto cores & Tool: 10K Rust + 14K OCaml & Not modeled in translator & rustc, Charon, Aeneas, ITP \\
+Libcrux + hax~\cite{bhargavan2025hax,bhargavan2025ccs,kobeissi2026theatre} & Rust $\to$ F*/ProVerif/Lean & ML-KEM, SHA-3, ML-DSA & 58.4\% ML-KEM proved (2026) & Source F* (NEON/axiom gaps) & rustc, hax, F*/Z3, SIMD axioms \\
+Jasmin/Jazzline~\cite{almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline} & Jasmin $\to$ EasyCrypt/Rocq & Kyber, ML-KEM, X-Wing & 110K + 31.7K LOC Rocq & Verified compiler to Asm & Rocq kernel, EasyCrypt, asm \\
+mlkem/mldsa-native~\cite{lee2026ctkat} & C90+Asm $\to$ CBMC+HOL & ML-KEM, ML-DSA & s2n-bignum 864/174 thms & Object-code HOL (Asm); C barriers & CBMC, HOL Light, ISA, C comp. \\
+CoqCryptoLine+ISL~\cite{hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear} & Asm/IR $\to$ Coq/Isabelle & NTT (Kyber, ML-DSA) & Math kernels ($\sim$4K LOC) & Algebraic + range (no CT) & Parser, SAT iface, Coq/Isabelle \\
+Vale / Vale-F*~\cite{bond2017vale,fromherz2019vale} & Vale DSL $\to$ Dafny/F* & Classical (AES, SHA) & AES-GCM $\sim$2K LOC & Verified non-interference & Dafny/F*, Z3, ISA model \\
+EverCrypt/HACL*~\cite{zinzindohoue2017hacl,protzenko2020evercrypt,schneider2025breakingbad} & Low* (F*) $\to$ C/Asm & Classical & $>$124K $\to$ 29K C + 14K Asm & Source F* (C broke \texttt{point\_mul}) & F*, Z3, KaRaMeL, C compiler \\
+FaCT~\cite{cauligi2019fact} & FaCT DSL $\to$ LLVM IR & libsodium, Curve25519 & 2.4K C; 6K OCaml comp. & Unopt IR; opt via \texttt{dudect} & FaCT compiler, Z3, LLVM \\
+AlphaProof Code~\cite{chaudhuri2026alphaproof} & AArch64 Bin $\to$ Lean~4 & Signal PQXDH + ML-KEM & $\sim$6.5M Lean / 26K specs & Protocol/functional (no CT) & Lean kernel, 26K specs \& ISA \\
+\textbf{This Work (P2.1)} & \textbf{Safe Rust $\to$ Lean~4 + BinCT} & \textbf{ML-KEM-768 \& ML-DSA-65} & \textbf{553 Rust / 366 Proof (0.66)} & \textbf{5-flag binary (\texttt{-O0}--\texttt{-Oz})} & \textbf{Lean~4.36, extractor, RelBinCT (LLVM $\notin$ CT-TCB)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ============================================================================
+\section{System Architecture and Formal Model}
+\label{sec:arch}
+% ============================================================================
+
+\subsection{Standardized Four-Part Threat Model}
+\begin{enumerate}[leftmargin=1.25em,itemsep=0.22em]
+  \item \textbf{System Entities \& Trust Boundaries (Figure~\ref{fig:threat}):} Five vertical layers: FIPS~203/204 specifications (L1), portable Safe Rust (L2), \texttt{rustc}/LLVM across \texttt{-O0}--\texttt{-Oz} excluded from CT-TCB (L3), x86-64 ELF machine binaries audited by our CT gate (L4), and a strict Software Verification Boundary above CPU microarchitecture and silicon (L5).
+  \item \textbf{Adversary Capabilities ($\mathcal{L}_{\text{CT-Div}}$):} Chosen-input/ciphertext access triggering overflow or panics; observation of conditional branch PCs, memory addresses, and operands $(a,b)$ of variable-latency instructions $\mathcal{O}_{\text{var}} = \{\texttt{div}, \texttt{idiv}, \texttt{udiv}, \texttt{sdiv}, \texttt{\_\_divsi3}, \texttt{\_\_udivsi3}\}$; and adversarial LLVM optimization drift across \texttt{-O0}--\texttt{-Oz}.
+  \item \textbf{Formal Security Properties:} Partitioning inputs into public ($L$) and secret ($H$), \textbf{Definition~1} ($\text{CT}_{\text{Div}}(B)$) requires that for all low-equivalent initial states $\sigma_1 =_L \sigma_2$:
+  \begin{equation}
+  \text{Trace}_{\mathcal{L}_{\text{CT-Div}}}(B, \sigma_1) = \text{Trace}_{\mathcal{L}_{\text{CT-Div}}}(B, \sigma_2).
+  \label{eq:ctdiv}
+  \end{equation}
+  \textbf{Definition~2} ($\text{Refines}_{\mathcal{T}_0}(f_{\text{Rust}}, S_{\text{FIPS}})$) requires a proof term $\pi$ accepted by the Lean~4 kernel and \texttt{leanchecker -{}-fresh} establishing:
+  \begin{equation}
+  \begin{split}
+  \forall x,\; P(x) \implies{} & \llbracket f_{\text{Rust}} \rrbracket_{\text{Lean}}(x) = \texttt{Result.ok}\; y \\
+  & \land S_{\text{FIPS}}(x,y),
+  \end{split}
+  \label{eq:refines}
+  \end{equation}
+  with $\text{Axioms}(\pi) \subseteq \mathcal{T}_0$ and $\texttt{sorryAx} \notin \text{Axioms}(\pi)$.
+  \item \textbf{Explicit Non-Goals:} Out-of-scope Layer-5 threats include GoFetch DMPs~\cite{chen2024gofetch}, Spectre v1/RSB~\cite{shivakumar2023spectrev1}, physical NTT fault injection~\cite{gupta2026nttfault}, Power/EM~\cite{iskander2026barrett}, dynamic frequency scaling~\cite{adjonyo2025pqdss}, ML-DSA Hint Weight correlation~\cite{blain2026hintweight}, and computational IND-CCA/EUF-CMA game reductions.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1-dual-assurance-architecture.pdf}
+  \caption{Dual-Assurance Rust-to-Lean~4 and Binary Constant-Time Verification Architecture, separating Path~A (Functional TCB) from Path~B (Binary CT Gate) and excluding the LLVM optimizer from CT-TCB.}
+  \label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig2-layered-threat-tcb-boundary.pdf}
+  \caption{Five-Layer Threat Model, Compiler Drift Mitigation, and Software Verification Boundary separating audited layers (L1--L4) from out-of-scope silicon microarchitecture (L5).}
+  \label{fig:threat}
+\end{figure*}
+
+\subsection{Dual-Assurance Pipeline, Stratification \& Two-Source TCB}
+Figure~\ref{fig:arch} illustrates our single-source pipeline. \textbf{Path~A} runs \texttt{deterministic\_\allowbreak safe\_\allowbreak rust\_\allowbreak result\_\allowbreak monad\_\allowbreak extractor\_\allowbreak v1} (Charon/Aeneas-aligned, verified via 12/12 Rust--Lean differential boundary probes) into Lean~4.36.0 (\texttt{0 sorry}, $\mathcal{T}_0$, unified \texttt{leanchecker -{}-fresh Proof\_\allowbreak Umbrella\_\allowbreak All8} replay). \textbf{Path~B} compiles the identical crate across \texttt{-O0}, \texttt{-O2}, \texttt{-O3}, \texttt{-Os}, \texttt{-Oz} and runs \texttt{objdump -dr} variable-latency scanning, \texttt{RelBinCT\_\allowbreak x86\_\allowbreak 64} bounded relational binary taint (distinguishing secret scalar registers from public buffer pointers holding secret payloads), and isolated-secret \texttt{dudect} smoke checks. Tables~\ref{tab:strat} and~\ref{tab:tcb} report our Verification-Status Stratification and Two-Source TCB Manifest.
+
+\begin{table}[t]
+\centering
+\caption{Verification-Status Stratification (Five Standard Tiers)}
+\label{tab:strat}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}L{2.0cm}L{2.0cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Evidence / Scope} \\
+\midrule
+8 PQC modules & \textbf{Verified [Func/Safe]} & Lean~4.36 (\texttt{0 sorry}, $\mathcal{T}_0$, unified \texttt{leanchecker}) \\
+FIPS specs & \textbf{Monitored / Tested} & 8,493,338 KATs + 12/12 diff probes \\
+x86-64 CT & \textbf{Verified [Symbolic]} & \texttt{RelBinCT+objdump} (5/5 flags, 6/6 PosCtrl) \\
+Extractor / Lean & \textbf{Trusted / Assumed} & Functional TCB (LLVM $\notin$ CT-TCB) \\
+IND-CCA / L5 & \textbf{Trusted} (Out of Scope) & Module-LWE/SIS; HW DIT/SLH \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Two-Source Trusted Computing Base (TCB) Manifest}
+\label{tab:tcb}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}L{2.1cm}L{1.9cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{TCB Source / Role} & \textbf{Audit / Mitigation} \\
+\midrule
+Lean~4.36 + \texttt{leanchecker} & 1. Infra (Functional) & Small CIC kernel + fresh umbrella replay \\
+\texttt{result\_\allowbreak monad\_\allowbreak extractor} & 1. Infra (Functional) & 12/12 exact Rust--Lean diff check \\
+\texttt{omega} vs.\ \texttt{bv\_decide} & Out (Pure) / In (A1-BV) & Core $\subseteq \mathcal{T}_0$; A1-BV isolated \\
+\texttt{RelBinCT + objdump} & 1. Infra (CT Only) & 3 PosCtrl (6/6) + 8-build A3 suite \\
+FIPS specs (168 LOC) & 2. Spec (Functional) & 8,493,338 KATs/exhaustive $\mathbb{Z}_q$ \\
+\texttt{rustc~1.100.1} / LLVM & 2. Target (Func only) & \textbf{Excluded from CT-TCB} \\
+Linux OS \& CPU (L5) & Out of SW TCB & Residual risks in Section~\ref{sec:limits} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Core Formal Lemmas and Composition Theorem}
+We mechanize four algebraic lemmas across M1--M8 and one dual-assurance composition theorem in Lean~4.36.0:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{Lemma~1 (M1: ML-KEM Reduction):} \texttt{montgomery\_\allowbreak congruence\_\allowbreak and\_\allowbreak bounds} and \texttt{montgomery\_\allowbreak panic\_\allowbreak and\_\allowbreak overflow\_\allowbreak free} prove over $|a|\le 54{,}525{,}952$ that $r \equiv a R^{-1} \pmod{3329}$ and $|r|\le 2{,}496$ without overflow; \texttt{barrett\_\allowbreak reduce\_\allowbreak centered\_\allowbreak and\_\allowbreak congruent} proves $|\text{barrett}(a)|\le 1664$ across all \texttt{i16}.
+  \item \textbf{Lemma~2 (M2: ML-KEM 7-Layer NTT):} \texttt{kem\_\allowbreak ntt\_\allowbreak layer\_\allowbreak step\_\allowbreak bound}, \texttt{kem\_\allowbreak ntt\_\allowbreak 7layer\_\allowbreak no\_\allowbreak i16\_\allowbreak overflow}, \texttt{kem\_\allowbreak butterfly\_\allowbreak first\_\allowbreak output\_\allowbreak invertible}, and \texttt{kem\_\allowbreak primitive\_\allowbreak root\_\allowbreak zeta17\_\allowbreak props} verify per-layer bounds, layer-7 safety ($|f_i^{(7)}|\le 8q = 26{,}632 < 32{,}767$), butterfly invertibility, and \texttt{KEM\_ZETAS} validity, while full 256-coefficient multiplication is corroborated by 180/180 KATs.
+  \item \textbf{Lemma~3 (M5--M6: ML-DSA Reduction \& 8-Layer NTT):} \texttt{dsa\_\allowbreak montgomery32\_\allowbreak congruence\_\allowbreak and\_\allowbreak bounds} proves $|r|<q=8{,}380{,}417$ over $|a|\le 9\times 10^{15}$; \texttt{dsa\_\allowbreak reduce32\_\allowbreak tight\_\allowbreak range\_\allowbreak and\_\allowbreak safe} proves $-6{,}291{,}200\le r\le 6{,}283{,}008$ over $\texttt{I32\_MIN}\le a\le 2{,}143{,}289{,}343$; and \texttt{dsa\_\allowbreak ntt\_\allowbreak 8layer\_\allowbreak no\_\allowbreak i32\_\allowbreak overflow} verifies $|f_i^{(8)}|\le 9q = 75{,}423{,}753 < 2^{31}-1$.
+  \item \textbf{Lemma~4 (M3--M4, M7--M8: Division-Free \texttt{compress\_d}/\texttt{decompose}, \texttt{UseHint} \& Guards):} \texttt{compress\_\allowbreak d\_\allowbreak equiv\_\allowbreak fips203} (Barrett $20{,}642{,}679/2^{36}$) and \texttt{fo\_\allowbreak kem\_\allowbreak implicit\_\allowbreak rejection\_\allowbreak indistinguishable\_\allowbreak branchfree} eliminate KyberSlash; \texttt{decompose\_\allowbreak 65\_\allowbreak equiv\_\allowbreak fips204\_\allowbreak alg36} ($33{,}587{,}233/2^{44}$) and \texttt{decompose\_\allowbreak 44\_\allowbreak equiv\_\allowbreak fips204\_\allowbreak alg36} ($92{,}364{,}889/2^{44}$) close \texttt{CVE-2026-22705} over all 8,380,417 residues; and \texttt{use\_\allowbreak hint\_\allowbreak recovers\_\allowbreak highbits\_\allowbreak 65}, \texttt{strict\_\allowbreak norm\_\allowbreak gate\_\allowbreak rejects\_\allowbreak boundary}, and \texttt{strict\_\allowbreak hint\_\allowbreak monotonic\_\allowbreak rejects\_\allowbreak duplicate\_\allowbreak or\_\allowbreak unsorted} close ML-DSA verifier gaps~\cite{kobeissi2026theatre,kobeissi2026facade}.
+  \item \textbf{Theorem~1 (Dual-Assurance Composition):} Jointly satisfying $\text{Refines}_{\mathcal{T}_0}(M, S_{\text{FIPS}})$ and $\forall f \in \{\texttt{-O0},\dots,\texttt{-Oz}\},\, \text{CT}_{\text{Div}}(\text{Compile}(M, f))$ guarantees simultaneous FIPS~203/204 functional refinement, panic-freedom, and $\mathcal{L}_{\text{CT-Div}}$ side-channel resistance under Table~\ref{tab:tcb}.
+\end{itemize}
+
+% ============================================================================
+\section{Experimental Setup and Results}
+\label{sec:eval}
+% ============================================================================
+
+All experiments ran on Google Colab Free Tier (\texttt{Linux-6.6.159+-x86\_64-with-glibc2.39}, 2-vCPU x86-64, zero GPU) using \textbf{\texttt{Lean~4.36.0}} and \textbf{\texttt{rustc~1.100.1}} inside Local-NVMe (\texttt{/content/work/paper02\_\allowbreak 1\_\allowbreak pqc\_\allowbreak rust/}), passing mandatory Gate~0 ($N=5$: \textbf{5/5} in \textbf{3.44~s}) and packaged as RO-Crate~1.1 with \textbf{17/17} SHA-256 verified files.
+
+\subsection{Lean 4 Proof Metrics and NIST KATs (RQ1)}
+Table~\ref{tab:t41} and Figure~\ref{fig:lean} report verification metrics across all 8 modules: \textbf{553} non-blank, non-comment Rust LOC, \textbf{168} generated Lean LOC, and \textbf{366} proof LOC (overall ratio \textbf{0.66}, ranging from 0.16 on compositional \texttt{kem\_core768.rs} to 2.12 on \texttt{kem\_reduce.rs}). Total kernel check time is \textbf{11.832~s} (\textbf{0.526~GB} peak RAM) with \textbf{0 \texttt{sorry}}, 8/8 $\mathcal{T}_0$ compliance, unified \texttt{leanchecker -{}-fresh Proof\_\allowbreak Umbrella\_\allowbreak All8} replay, \textbf{8,493,338 / 8,493,338 (100.0\%)} KAT and exhaustive $\mathbb{Z}_q$ conformance, and 12/12 Rust--Lean differential matches.
+
+\begin{table*}[t]
+\centering
+\caption{Lean~4.36.0 Proof Effort (\texttt{0 sorry}, $\mathcal{T}_0$, Unified \texttt{leanchecker -{}-fresh} PASS) and NIST ACVP KAT / Exhaustive $\mathbb{Z}_q$ Conformance}
+\label{tab:t41}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}Ycccccccc@{}}
+\toprule
+\textbf{Module (\texttt{Safe Rust} $\to$ \texttt{Lean~4})} & \textbf{Rust LOC} & \textbf{Gen Lean} & \textbf{Proof LOC} & \textbf{Ratio} & \textbf{Time (s)} & \textbf{RAM (GB)} & \textbf{\texttt{sorry} / Axioms} & \textbf{KATs (100.0\%)} \\
+\midrule
+M1: ML-KEM \texttt{montgomery\_reduce} \& \texttt{barrett\_reduce} & 24 & 30 & 51 & 2.12 & 1.677 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 75,536 \\
+M2: ML-KEM 7-Layer \texttt{ntt} / \texttt{inv\_ntt} / \texttt{basemul} & 75 & 12 & 32 & 0.43 & 1.061 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 180 \\
+M3: ML-KEM Division-Free \texttt{compress\_d} \& \texttt{decompress\_d} & 48 & 22 & 46 & 0.96 & 1.032 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 16,645 \\
+M4: ML-KEM-768 Core PKE / FO-KEM Composition & 158 & 13 & 25 & 0.16 & 0.492 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 180 \\
+M5: ML-DSA \texttt{montgomery\_reduce32} \& \texttt{reduce32} & 22 & 25 & 37 & 1.68 & 1.031 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 20,000 \\
+M6: ML-DSA 8-Layer \texttt{ntt} / \texttt{inv\_ntt} & 53 & 10 & 32 & 0.60 & 0.687 & 0.479 & 0 / $\mathcal{T}_0$ (PASS) & 180 \\
+M7: ML-DSA Division-Free \texttt{decompose} \& \texttt{make\_hint} & 45 & 48 & 35 & 0.78 & 2.262 & 0.508 & 0 / $\mathcal{T}_0$ (PASS) & 8,380,417 \\
+M8: ML-DSA-65 Core Sign / Verify Algebraic Pipeline & 128 & 8 & 108 & 0.84 & 3.590 & 0.526 & 0 / $\mathcal{T}_0$ (PASS) & 200 \\
+\midrule
+\textbf{Total / Overall (8/8 Unified \texttt{leanchecker} PASS)} & \textbf{553} & \textbf{168} & \textbf{366} & \textbf{0.66} & \textbf{11.832} & \textbf{0.526} & \textbf{0 / 8/8 $\mathcal{T}_0$} & \textbf{8,493,338} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig3-lean4-proof-metrics-a1.pdf}
+  \caption{Lean~4 Proof Effort vs.\ Safe Rust LOC and Kernel Verification Time across Modules M1--M8 and Ablation A1 (\texttt{A1-Pure} vs.\ \texttt{A1-BV}).}
+  \label{fig:lean}
+\end{figure*}
+
+\subsection{Binary Constant-Time Matrix and Ablations A1--A4 (RQ2 \& RQ3)}
+Tables~\ref{tab:t42}, \ref{tab:t43}, and Figure~\ref{fig:ct} summarize multi-flag binary auditing (\texttt{RelBinCT\_\allowbreak x86\_\allowbreak 64+objdump}, 1.81~s total) and Ablations A1--A4. Crucially, Colab VM jitter suppresses \texttt{dudect} smoke statistics on division-leak controls \texttt{PC-KS1/KS2} ($|t|=2.85$) and \texttt{PC-DSA-DIV} ($|t|=0.73$) below the 4.5 threshold, yet deterministic binary auditing catches \textbf{100.0\% (6/6)} positive-control builds---confirming that statistical timing on VMs cannot replace binary inspection. In Ablation~A1, Kernel-Pure \texttt{omega} runs \textbf{3.42$\times$ faster} (0.894~s vs.\ 3.055~s) while staying within $\mathcal{T}_0$, whereas \texttt{bv\_decide} trims 10 proof LOC (-33.3\%) at the cost of emitting \texttt{a1\_\allowbreak bv\_\allowbreak caddq\_\allowbreak 16.\allowbreak \_native.\allowbreak bv\_\allowbreak decide.\allowbreak ax\_\allowbreak 1\_\allowbreak 5} (\texttt{Lean.ofReduceBool}) and raising peak child RSS by +59.0\%. In A2, omitting \texttt{black\_box} causes 6 secret branches vs.\ 0 with barriers. In A3, binary auditing halves false negatives relative to IR-only (\textbf{12.5\% [7/8]} vs.\ \textbf{25.0\% [6/8]}), with the residual 1/8 adversarial miss transparently disclosed. In A4, secret-only isolation eliminates the public-XOF \texttt{dudect} false positive ($|t| = 231.91 \to 0.87$)~\cite{lee2026ctkat}. Table~\ref{tab:trace} maps all claims to RO-Crate~1.1 artifacts.
+
+\begin{table*}[t]
+\centering
+\caption{Multi-Flag (\texttt{-O0}--\texttt{-Oz}) Binary Constant-Time Assurance and Positive-Control Catch Matrix (\texttt{RelBinCT\_x86\_64+objdump})}
+\label{tab:t42}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.5cm}L{2.5cm}ccccY@{}}
+\toprule
+\textbf{Target} & \textbf{Flags Tested} & \textbf{Div} & \textbf{Branch} & \textbf{MemIdx} & \textbf{dudect $|t|$} & \textbf{CT Gate Verdict} \\
+\midrule
+Ours: ML-KEM-768 (Hardened Safe Rust) & \texttt{-O0, -O2, -O3, -Os, -Oz} & 0 & 0 & 0 & 0.87 & \textbf{PASS (5/5 flags, 100.0\%)} \\
+Ours: ML-DSA-65 (Hardened Safe Rust) & \texttt{-O0, -O2, -O3, -Os, -Oz} & 0 & 0 & 0 & 0.85 & \textbf{PASS (5/5 flags, 100.0\%)} \\
+PC-KS1/KS2 (KyberSlash Injected) & \texttt{-Os, -O2} & 2 & 0 & 65 & 2.85 & \textbf{REJECTED / CAUGHT (2/2)} \\
+PC-DSA-DIV (\texttt{CVE-2026-22705} Injected) & \texttt{-Os, -O2} & 2 & 0 & 0 & 0.73 & \textbf{REJECTED / CAUGHT (2/2)} \\
+PC-BRANCH (Secret Branch Injected) & \texttt{-O2, -O3} & 0 & 2 & 0 & 170.18 & \textbf{REJECTED / CAUGHT (2/2)} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Ablation Study A1--A4 and Google Colab Free-Tier Resource Consumption}
+\label{tab:t43}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.5cm}L{3.7cm}L{3.5cm}ccY@{}}
+\toprule
+\textbf{ID} & \textbf{Comparison} & \textbf{Primary Metric} & \textbf{Time (s)} & \textbf{RAM (GB)} & \textbf{TCB Delta \& Empirical Finding} \\
+\midrule
+A1-Pure & Kernel-Pure (\texttt{omega}) & 30 Proof LOC & 0.894 & 0.480 & $\mathcal{T}_0$ only; 3.42$\times$ faster than \texttt{bv\_decide} \\
+A1-BV & Lean~4 + \texttt{bv\_decide} (LRAT) & 20 Proof LOC (-33.3\%) & 3.055 & 0.763 & Emits \texttt{a1\_\allowbreak bv\_\allowbreak caddq\_\allowbreak 16.\allowbreak \_native.\allowbreak bv\_\allowbreak decide.\allowbreak ax\_\allowbreak 1\_\allowbreak 5} (\texttt{Lean.ofReduceBool}); +59.0\% RSS \\
+A2-Barriers & Unbarriered vs.\ \texttt{black\_box} & 6 vs.\ 0 secret branches & 0.232 & 0.763* & Prevents LLVM branch re-injection \\
+A3-Layer & IR-Only vs.\ Binary CT (8 builds) & IR 6/8 (25.0\% FNR) vs.\ Bin 7/8 (12.5\% FNR) & 2.040 & 0.763* & Excludes LLVM from CT-TCB; 1/8 residual FN disclosed \\
+A4-Input & Mixed PubKey vs.\ Isolated Secret & $|t| = 231.91$ vs.\ $|t| = 0.87$ & 1.250 & 0.763* & Eliminates public XOF false positives~\cite{lee2026ctkat} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{0.2em}
+\raggedright\footnotesize *Peak RAM in A2--A4 reflects the cumulative \texttt{RUSAGE\_CHILDREN} high-water mark of the \texttt{table4\_2\_ct} process after executing \texttt{A1-BV} (\texttt{bv\_decide}), which raised peak child RSS from 0.480~GB (\texttt{A1-Pure}) to 0.763~GB.
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig4-binary-ct-matrix-ablation.pdf}
+  \caption{Multi-Flag (\texttt{-O0} to \texttt{-Oz}) Binary Constant-Time Assurance, Positive-Control Catch Rates, and Ablations A3--A4.}
+  \label{fig:ct}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Paper-to-Artifact Traceability Table (RO-Crate~1.1, 17/17 SHA-256 Verified)}
+\label{tab:trace}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{4.2cm}Y L{2.6cm}@{}}
+\toprule
+\textbf{Paper Element} & \textbf{Artifact Path (\texttt{results\_p21/})} & \textbf{Formal Theorem / Key Identifier} & \textbf{Tool / SHA-256} \\
+\midrule
+Gate~0 ($N=5$) & \texttt{checkpoints/gate0\_\allowbreak n5\_\allowbreak receipt\_\allowbreak p21.json} & \texttt{gate0\_passed: true} (5/5, 3.44~s) & Lean~4.36 (\texttt{7431d9c1}) \\
+Lemmas~1--4 \& Table~\ref{tab:t41} & \texttt{checkpoints/table4\_\allowbreak 1\_\allowbreak lean\_\allowbreak modules.jsonl} & \texttt{montgomery\_\allowbreak congruence\_\allowbreak and\_\allowbreak bounds}, \texttt{kem\_\allowbreak ntt\_\allowbreak 7layer\_\allowbreak no\_\allowbreak i16\_\allowbreak overflow}, \texttt{compress\_\allowbreak d\_\allowbreak equiv\_\allowbreak fips203}, \texttt{dsa\_\allowbreak reduce32\_\allowbreak tight\_\allowbreak range\_\allowbreak and\_\allowbreak safe}, \texttt{decompose\_\allowbreak 65\_\allowbreak equiv\_\allowbreak fips204\_\allowbreak alg36}, \texttt{use\_\allowbreak hint\_\allowbreak recovers\_\allowbreak highbits\_\allowbreak 65} & Unified \texttt{leanchecker} (\texttt{e50899a0}) \\
+Thm.~1 \& Table~\ref{tab:t42} & \texttt{checkpoints/table4\_\allowbreak 2\_\allowbreak binary\_\allowbreak ct.jsonl} & \texttt{Ours\_\allowbreak MLKEM768\_\allowbreak Hardened}..\texttt{PC\_\allowbreak BRANCH} (16 flag-target records) & \texttt{RelBinCT+objdump} (\texttt{20035565}) \\
+Tables~\ref{tab:t41}--\ref{tab:t43} (A1--A4) & \texttt{results/summary\_\allowbreak metrics\_\allowbreak p21.json} & \texttt{table4\_\allowbreak 1\_\allowbreak lean\_\allowbreak and\_\allowbreak kats}..\texttt{table4\_\allowbreak 3\_\allowbreak ablation} & Colab CPU (\texttt{35da0566}) \\
+Figs.~\ref{fig:arch}--\ref{fig:ct} (300~DPI) & \texttt{figures/\allowbreak fig1..fig4.\allowbreak \{pdf,png,svg\}} & 12 English vector/raster files (+ Thai \texttt{figures\_th/} script) & \texttt{SHA256SUMS} (17/17) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ============================================================================
+\section{Limitations, Ethics, and Threats to Validity}
+\label{sec:limits}
+% ============================================================================
+
+Layer-5 microarchitectural and physical threats---GoFetch DMPs~\cite{chen2024gofetch}, Spectre v1/RSB~\cite{shivakumar2023spectrev1}, physical NTT fault injection (rank ceiling 254/256 for ML-KEM and 255/256 for ML-DSA)~\cite{gupta2026nttfault}, Power/EM~\cite{iskander2026barrett}, dynamic frequency scaling~\cite{adjonyo2025pqdss}, and ML-DSA Hint Weight correlation~\cite{blain2026hintweight}---lie outside software verification and require complementary hardware mitigations (ARM~DIT/x86~DOIT, SLH, masking). Our \$0 Colab prototype applies a deterministic \texttt{Result}-monad extractor to portable scalar Safe Rust (553 LOC), deliberately omitting AVX2/NEON intrinsics to prevent unsound hardware axioms~\cite{kobeissi2026theatre}. In Ablation~A3, our prototype binary gate achieved 12.5\% FNR (7/8 caught), leaving 1/8 adversarial build undetected; driving FNR to 0\% requires full relational symbolic path exploration (Binsec/Rel2). Virtualized Colab jitter suppresses small division leaks in \texttt{dudect} (\texttt{PC-DSA-DIV} $|t|=0.73$), reinforcing why statistical VM timing is only a smoke check, and ML-DSA rejection loops must be audited separately from secret algebraic kernels~\cite{lee2026ctkat}. All positive controls are strictly isolated for defensive calibration, and all artifacts are released under CC~BY~4.0.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+We presented and empirically evaluated a \textbf{Dual-Assurance Verification Framework} unifying 0-\texttt{sorry}, $\mathcal{T}_0$-pure \texttt{Lean~4.36.0} proofs (8/8 modules, 553 Rust LOC, 366 proof LOC, 11.832~s, unified \texttt{leanchecker -{}-fresh} replay, 8,493,338 KATs) with a 5-flag x86-64 binary constant-time gate (100.0\% hardened pass rate; 100.0\% positive-control catch) for Safe Rust ML-KEM-768 and ML-DSA-65 cores. Future work integrates full Charon/Aeneas SIMD proofs, deeper Binsec/Rel2 exploration to eliminate the residual 1/8 A3 miss, and extensions to backup KEM HQC~\cite{alagic2025ir8545} and CatCrypt~\cite{spitters2026catcrypt}.
+
+\subsection{Practical Impact and Societal Benefit}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{CI/CD Readiness Ahead of NIST IR 8547 (2030/2035):} Coupling \texttt{0 sorry} ($\mathcal{T}_0$) proof replay with multi-flag x86-64 binary scanning prevents compiler upgrades from silently re-introducing KyberSlash or \texttt{CVE-2026-22705} into production PQC libraries.
+  \item \textbf{Zero-Budget Democratization of Formal Assurance:} Completing all 8 module proofs in 11.832~s within 0.526~GB RAM on Google Colab Free Tier lowers barriers so independent researchers and smaller security teams can reproduce formal PQC artifacts without enterprise clusters.
+  \item \textbf{Transparency Against \textquotedblleft Verification Theatre\textquotedblright:} Disclosing our Two-Source TCB Manifest, Layer-5 hardware boundaries, and the 12.5\% residual FNR in Ablation~A3 enables honest risk assessment and layered hardware hardening.
+\end{itemize}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,5 @@
+{"timestamp_utc": "2026-12-01T10:41:20.700093+00:00", "case_id": "N5_1_Lean4_MLKEM_Reduce_0Sorry", "passed": true, "detail": "sorry=0, axioms=['Classical.choice', 'Quot.sound', 'propext']"}
+{"timestamp_utc": "2026-12-01T10:41:20.704259+00:00", "case_id": "N5_2_Lean4_MLDSA_Decompose_0Sorry", "passed": true, "detail": "sorry=0, axioms=['Classical.choice', 'Quot.sound', 'propext']"}
+{"timestamp_utc": "2026-12-01T10:41:20.707254+00:00", "case_id": "N5_3_BinaryCT_Hardened_Pass_Os", "passed": true, "detail": "PASS (0 leaks)"}
+{"timestamp_utc": "2026-12-01T10:41:20.710060+00:00", "case_id": "N5_4_PosCtrl_KyberSlash_Caught_Os", "passed": true, "detail": "FAIL (div=1, br=1, mem=2)"}
+{"timestamp_utc": "2026-12-01T10:41:20.713053+00:00", "case_id": "N5_5_PosCtrl_CVE2026_22705_Caught_Os", "passed": true, "detail": "FAIL (div=1, br=0, mem=1)"}

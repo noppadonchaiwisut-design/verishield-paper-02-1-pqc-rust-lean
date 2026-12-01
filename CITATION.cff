@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use or cite this work or its Lean 4 and binary constant-time evaluation artifacts, please cite it as below."
+title: "Formally Verified Post-Quantum Cryptography via Rust-to-Lean 4 and Constant-Time Assurance: A Case Study on ML-KEM and ML-DSA"
+type: article
+authors:
+  - family-names: "Chaiwisut"
+    given-names: "Noppadon"
+    orcid: "https://orcid.org/0009-0005-2881-8458"
+    affiliation: "Independent Researcher, Thailand"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: CC-BY-4.0
+keywords:
+  - "Formal Verification"
+  - "Post-Quantum Cryptography"
+  - "Rust-to-Lean 4"
+  - "Aeneas"
+  - "Constant-Time Assurance"
+  - "Number Theoretic Transform"
+  - "ML-KEM"
+  - "ML-DSA"
+  - "Trusted Computing Base"

@@ -1,0 +1,558 @@
+{
+  "paper_id": "Paper 2.1 (Rust-to-Lean PQC & Constant-Time)",
+  "author": "Noppadon Chaiwisut (https://orcid.org/0009-0005-2881-8458)",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "updated_utc": "2026-12-01T11:13:27.540499+00:00",
+  "table4_1_lean_and_kats": {
+    "translator_mode": "deterministic_safe_rust_result_monad_extractor_v1",
+    "differential_match_12_of_12": true,
+    "modules": [
+      {
+        "module_key": "m1_kem_reduce",
+        "display_name": "ML-KEM montgomery_reduce & barrett_reduce",
+        "rust_file": "kem_reduce.rs",
+        "rust_loc": 24,
+        "generated_lean_loc": 30,
+        "proof_loc": 51,
+        "proof_to_code_ratio": 2.12,
+        "verify_sec": 1.677,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 75536,
+        "kat_total": 75536,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m2_kem_ntt",
+        "display_name": "ML-KEM 7-Layer ntt / inv_ntt / basemul",
+        "rust_file": "kem_ntt.rs",
+        "rust_loc": 75,
+        "generated_lean_loc": 12,
+        "proof_loc": 32,
+        "proof_to_code_ratio": 0.43,
+        "verify_sec": 1.061,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 180,
+        "kat_total": 180,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m3_kem_compress",
+        "display_name": "ML-KEM Division-Free compress_d & decompress_d",
+        "rust_file": "kem_compress.rs",
+        "rust_loc": 48,
+        "generated_lean_loc": 22,
+        "proof_loc": 46,
+        "proof_to_code_ratio": 0.96,
+        "verify_sec": 1.032,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 16645,
+        "kat_total": 16645,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m4_kem_core768",
+        "display_name": "ML-KEM-768 Core PKE / FO-KEM Composition",
+        "rust_file": "kem_core768.rs",
+        "rust_loc": 158,
+        "generated_lean_loc": 13,
+        "proof_loc": 25,
+        "proof_to_code_ratio": 0.16,
+        "verify_sec": 0.492,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 180,
+        "kat_total": 180,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m5_dsa_reduce",
+        "display_name": "ML-DSA montgomery_reduce32 & reduce32",
+        "rust_file": "dsa_reduce.rs",
+        "rust_loc": 22,
+        "generated_lean_loc": 25,
+        "proof_loc": 37,
+        "proof_to_code_ratio": 1.68,
+        "verify_sec": 1.031,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 20000,
+        "kat_total": 20000,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m6_dsa_ntt",
+        "display_name": "ML-DSA 8-Layer ntt / inv_ntt",
+        "rust_file": "dsa_ntt.rs",
+        "rust_loc": 53,
+        "generated_lean_loc": 10,
+        "proof_loc": 32,
+        "proof_to_code_ratio": 0.6,
+        "verify_sec": 0.687,
+        "peak_ram_gb": 0.479,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 180,
+        "kat_total": 180,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m7_dsa_decompose",
+        "display_name": "ML-DSA Division-Free decompose & make_hint",
+        "rust_file": "dsa_decompose.rs",
+        "rust_loc": 45,
+        "generated_lean_loc": 48,
+        "proof_loc": 35,
+        "proof_to_code_ratio": 0.78,
+        "verify_sec": 2.262,
+        "peak_ram_gb": 0.508,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 8380417,
+        "kat_total": 8380417,
+        "kat_pass_rate_pct": 100.0
+      },
+      {
+        "module_key": "m8_dsa_core65",
+        "display_name": "ML-DSA-65 Core Sign / Verify Algebraic Pipeline",
+        "rust_file": "dsa_core65.rs",
+        "rust_loc": 128,
+        "generated_lean_loc": 8,
+        "proof_loc": 108,
+        "proof_to_code_ratio": 0.84,
+        "verify_sec": 3.59,
+        "peak_ram_gb": 0.526,
+        "sorry_count": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "t0_pure_compliant": true,
+        "leanchecker_passed": true,
+        "kat_passed": 200,
+        "kat_total": 200,
+        "kat_pass_rate_pct": 100.0
+      }
+    ],
+    "totals": {
+      "total_rust_loc": 553,
+      "total_generated_lean_loc": 168,
+      "total_proof_loc": 366,
+      "overall_proof_to_code_ratio": 0.66,
+      "total_verify_sec": 11.832,
+      "total_sorry": 0,
+      "total_kat_passed": 8493338,
+      "total_kat_vectors": 8493338,
+      "overall_kat_pass_rate_pct": 100.0,
+      "peak_ram_gb": 0.526
+    },
+    "dudect_raw": {
+      "mlkem768_hardened_t": 0.866,
+      "mldsa65_hardened_t": 0.855,
+      "pc_ks1_ks2_t": 2.849,
+      "pc_dsa_div_t": 0.735,
+      "pc_branch_t": 170.18,
+      "a4_mixed_pubkey_t": 231.912,
+      "a4_secret_isolated_t": 0.866
+    }
+  },
+  "last_stage_elapsed_sec": 14.75,
+  "table4_2_binary_ct": {
+    "compile_matrix_elapsed_sec": 1.81,
+    "rows": [
+      {
+        "target_id": "Ours_MLKEM768_Hardened",
+        "display_name": "Ours: ML-KEM-768 (Hardened Safe Rust)",
+        "is_positive_control": false,
+        "flags_tested": [
+          "-O0",
+          "-O2",
+          "-O3",
+          "-Os",
+          "-Oz"
+        ],
+        "total_div_instructions": 0,
+        "total_secret_branches": 0,
+        "flags_passed": 5,
+        "flags_total": 5,
+        "binary_ct_pass_rate_pct": 100.0,
+        "dudect_max_abs_t_colab_smoke": 0.87,
+        "ct_gate_verdict": "PASS (5/5 flags)",
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "target_id": "Ours_MLDSA65_Hardened",
+        "display_name": "Ours: ML-DSA-65 (Hardened Safe Rust)",
+        "is_positive_control": false,
+        "flags_tested": [
+          "-O0",
+          "-O2",
+          "-O3",
+          "-Os",
+          "-Oz"
+        ],
+        "total_div_instructions": 0,
+        "total_secret_branches": 0,
+        "flags_passed": 5,
+        "flags_total": 5,
+        "binary_ct_pass_rate_pct": 100.0,
+        "dudect_max_abs_t_colab_smoke": 0.85,
+        "ct_gate_verdict": "PASS (5/5 flags)",
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "target_id": "PC_KS1_KS2",
+        "display_name": "Positive Control PC-KS1/KS2 (KyberSlash Injected)",
+        "is_positive_control": true,
+        "flags_tested": [
+          "-Os",
+          "-O2"
+        ],
+        "total_div_instructions": 2,
+        "total_secret_branches": 0,
+        "flags_passed": 0,
+        "flags_total": 2,
+        "binary_ct_pass_rate_pct": 0.0,
+        "dudect_max_abs_t_colab_smoke": 2.85,
+        "ct_gate_verdict": "REJECTED / CAUGHT (2/2 flags flagged)",
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "target_id": "PC_DSA_DIV",
+        "display_name": "Positive Control PC-DSA-DIV (CVE-2026-22705 Injected)",
+        "is_positive_control": true,
+        "flags_tested": [
+          "-Os",
+          "-O2"
+        ],
+        "total_div_instructions": 2,
+        "total_secret_branches": 0,
+        "flags_passed": 0,
+        "flags_total": 2,
+        "binary_ct_pass_rate_pct": 0.0,
+        "dudect_max_abs_t_colab_smoke": 0.73,
+        "ct_gate_verdict": "REJECTED / CAUGHT (2/2 flags flagged)",
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "target_id": "PC_BRANCH",
+        "display_name": "Positive Control PC-BRANCH (Secret Branch Injected)",
+        "is_positive_control": true,
+        "flags_tested": [
+          "-O2",
+          "-O3"
+        ],
+        "total_div_instructions": 0,
+        "total_secret_branches": 2,
+        "flags_passed": 0,
+        "flags_total": 2,
+        "binary_ct_pass_rate_pct": 0.0,
+        "dudect_max_abs_t_colab_smoke": 170.18,
+        "ct_gate_verdict": "REJECTED / CAUGHT (2/2 flags flagged)",
+        "engine_used": "RelBinCT_x86_64+objdump"
+      }
+    ],
+    "per_flag_details": [
+      {
+        "record_key": "Ours_MLKEM768_Hardened::-O0",
+        "target_id": "Ours_MLKEM768_Hardened",
+        "opt_flag": "-O0",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLKEM768_Hardened::-O2",
+        "target_id": "Ours_MLKEM768_Hardened",
+        "opt_flag": "-O2",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLKEM768_Hardened::-O3",
+        "target_id": "Ours_MLKEM768_Hardened",
+        "opt_flag": "-O3",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLKEM768_Hardened::-Os",
+        "target_id": "Ours_MLKEM768_Hardened",
+        "opt_flag": "-Os",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLKEM768_Hardened::-Oz",
+        "target_id": "Ours_MLKEM768_Hardened",
+        "opt_flag": "-Oz",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLDSA65_Hardened::-O0",
+        "target_id": "Ours_MLDSA65_Hardened",
+        "opt_flag": "-O0",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLDSA65_Hardened::-O2",
+        "target_id": "Ours_MLDSA65_Hardened",
+        "opt_flag": "-O2",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLDSA65_Hardened::-O3",
+        "target_id": "Ours_MLDSA65_Hardened",
+        "opt_flag": "-O3",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLDSA65_Hardened::-Os",
+        "target_id": "Ours_MLDSA65_Hardened",
+        "opt_flag": "-Os",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "Ours_MLDSA65_Hardened::-Oz",
+        "target_id": "Ours_MLDSA65_Hardened",
+        "opt_flag": "-Oz",
+        "div_insn_count": 0,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 0,
+        "relbin_status": "PASS (0 leaks)",
+        "ct_gate_pass": true,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_KS1_KS2::-Os",
+        "target_id": "PC_KS1_KS2",
+        "opt_flag": "-Os",
+        "div_insn_count": 1,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 1,
+        "llvm_ir_div_or_branch_alerts": 2,
+        "relbin_status": "FAIL (div=1, br=0, mem=1)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_KS1_KS2::-O2",
+        "target_id": "PC_KS1_KS2",
+        "opt_flag": "-O2",
+        "div_insn_count": 1,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 64,
+        "llvm_ir_div_or_branch_alerts": 9,
+        "relbin_status": "FAIL (div=1, br=0, mem=64)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_DSA_DIV::-Os",
+        "target_id": "PC_DSA_DIV",
+        "opt_flag": "-Os",
+        "div_insn_count": 1,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 1,
+        "relbin_status": "FAIL (div=1, br=0, mem=0)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_DSA_DIV::-O2",
+        "target_id": "PC_DSA_DIV",
+        "opt_flag": "-O2",
+        "div_insn_count": 1,
+        "secret_branch_count": 0,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 1,
+        "relbin_status": "FAIL (div=1, br=0, mem=0)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_BRANCH::-O2",
+        "target_id": "PC_BRANCH",
+        "opt_flag": "-O2",
+        "div_insn_count": 0,
+        "secret_branch_count": 1,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 1,
+        "relbin_status": "FAIL (div=0, br=1, mem=0)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      },
+      {
+        "record_key": "PC_BRANCH::-O3",
+        "target_id": "PC_BRANCH",
+        "opt_flag": "-O3",
+        "div_insn_count": 0,
+        "secret_branch_count": 1,
+        "secret_mem_index_count": 0,
+        "llvm_ir_div_or_branch_alerts": 1,
+        "relbin_status": "FAIL (div=0, br=1, mem=0)",
+        "ct_gate_pass": false,
+        "engine_used": "RelBinCT_x86_64+objdump"
+      }
+    ],
+    "hardened_binary_ct_pass_rate_pct": 100.0,
+    "positive_control_catch_rate_pct": 100.0
+  },
+  "table4_3_ablation": {
+    "A1_Pure": {
+      "variant": "Lean 4 Kernel-Pure (omega / linear arithmetic)",
+      "proof_loc": 30,
+      "verify_sec": 0.894,
+      "peak_ram_gb": 0.48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tcb_delta": "A_0 only (0 compiler-trust axioms)"
+    },
+    "A1_BV": {
+      "variant": "Lean 4 + bv_decide (LRAT Verified Bit-Blasting)",
+      "proof_loc": 20,
+      "verify_sec": 3.055,
+      "peak_ram_gb": 0.763,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "a1_bv_caddq_16._native.bv_decide.ax_1_5",
+        "propext"
+      ],
+      "tcb_delta": "A_0 + Lean.ofReduceBool / Lean.trustCompiler"
+    },
+    "A2_Barriers": {
+      "variant": "Unbarriered Selection vs black_box CT Barriers (-O0..-Oz)",
+      "unbarriered_branch_alerts": 6,
+      "barriered_branch_alerts": 0,
+      "verify_sec": 0.232,
+      "peak_ram_gb": 0.763,
+      "tcb_delta": "Unchanged",
+      "finding": "Unbarriered leaked 6 secret branches vs 0 with black_box"
+    },
+    "A3_Layer": {
+      "variant": "LLVM-IR Only CT vs Full Binary-Level CT Gate (8 adversarial builds)",
+      "ir_only_caught": "6/8 (FNR 25.0%)",
+      "binary_gate_caught": "7/8 (FNR 12.5%)",
+      "ir_fnr_pct": 25.0,
+      "binary_fnr_pct": 12.5,
+      "verify_sec": 2.04,
+      "peak_ram_gb": 0.763,
+      "tcb_delta": "Removes LLVM backend from CT-TCB"
+    },
+    "A4_Input": {
+      "variant": "dudect Mixed Embedded Public Key vs Secret-Only Isolation",
+      "mixed_pubkey_abs_t": 231.91,
+      "secret_isolated_abs_t": 0.87,
+      "verify_sec": 1.25,
+      "peak_ram_gb": 0.763,
+      "tcb_delta": "Unchanged (eliminates public XOF rejection false positives)"
+    }
+  }
+}

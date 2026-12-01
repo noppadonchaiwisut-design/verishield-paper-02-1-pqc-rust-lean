@@ -1,0 +1,365 @@
+% !TEX program = xelatex
+% VeriShield Paper 2.1 — Single-Column Thai Master LaTeX (Step 4A-2)
+% Compile with: xelatex -> bibtex -> xelatex -> xelatex (Google Colab / Overleaf XeLaTeX)
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+% --- Page Geometry ---
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Thai & English Typography (XeLaTeX) ---
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\setmainfont{Garuda}[
+  Renderer=HarfBuzz,
+  Script=Thai,
+  Scale=0.98,
+  Ligatures=TeX
+]
+\newfontfamily\thaifont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifontsf{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifonttt{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+\newfontfamily\englishfont{DejaVu Sans}[Scale=0.90,Ligatures=TeX]
+\setsansfont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\setmonofont{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+
+% --- Math, Tables, Graphics & Layout ---
+\usepackage{amsmath,amssymb,amsfonts,stmaryrd}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\AtBeginEnvironment{thebibliography}{\fontspec{DejaVu Sans}[Scale=0.90,Ligatures=TeX]\sloppy}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!65!black,
+  pdftitle={Formally Verified Post-Quantum Cryptography via Rust-to-Lean 4 and Constant-Time Assurance: A Case Study on ML-KEM and ML-DSA},
+  pdfauthor={Noppadon Chaiwisut (ORCID: 0009-0005-2881-8458)}
+]{hyperref}
+
+\graphicspath{{figures_th/}}
+\captionsetup{font=small,labelfont=bf}
+\addto\captionsthai{\renewcommand{\figurename}{ภาพที่}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\sloppy
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% Lock canonical BibTeX ordering [1]--[47]
+\nocite{nist2024fips203,nist2024fips204,nist2024fips205,alagic2025ir8545,alagic2025sp800227,moody2026ir8547,demoura2021lean4,ho2022aeneas,ho2024soundborrow,ho2025charon,ho2026symcrypt,carneiro2026lean4lean,boving2025bvdecide,bhargavan2025hax,bhargavan2025ccs,spitters2026catcrypt,kobeissi2026theatre,kobeissi2026facade,chaudhuri2026alphaproof,almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline,hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear,iskander2026barrett,gupta2026nttfault,bond2017vale,fromherz2019vale,zinzindohoue2017hacl,protzenko2020evercrypt,cauligi2019fact,almeida2016ctverif,reparaz2017dudect,daniel2020binsecrel,shivakumar2023spectrev1,geimer2023systematic,chen2024gofetch,bernstein2025kyberslash,zhang2025ctllvm,schneider2025breakingbad,geimer2026funflags,adjonyo2025pqdss,arranzolmos2026decompiling,lee2026ctkat,blain2026hintweight}
+
+% --- Title Block ---
+\begin{center}
+  {\LARGE\bfseries\sffamily การพิสูจน์เชิงรูปนัยของรหัสลับหลังควอนตัมจาก Rust สู่ Lean 4 พร้อมการรับรองเวลาคงที่: กรณีศึกษา ML-KEM และ ML-DSA\par}
+  \vspace{0.6em}
+  {\large\itshape\textenglish{Formally Verified Post-Quantum Cryptography via Rust-to-Lean 4 and Constant-Time Assurance: A Case Study on ML-KEM and ML-DSA}\par}
+  \vspace{0.9em}
+  {\normalsize\bfseries นพดล ชัยวิสูตร (\textenglish{Noppadon Chaiwisut})\par}
+  {\small \textenglish{Independent Researcher, Thailand} \quad|\quad \textenglish{ORCID:} \href{https://orcid.org/0009-0005-2881-8458}{\textenglish{0009-0005-2881-8458}}\par}
+  \vspace{0.3em}
+  {\footnotesize\color{black!70} โครงการวิจัย \textenglish{VeriShield (Paper 2.1)} \quad|\quad ต้นฉบับภาษาไทย (\textenglish{Step 4A, Single-Column XeLaTeX}) \quad|\quad \textenglish{Lean 4.36.0 + rustc 1.100.1 + RO-Crate 1.1}\par}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+% --- Thai Abstract ---
+\begin{center}\textbf{บทคัดย่อ}\end{center}
+\noindent
+การประกาศใช้มาตรฐานรหัสลับหลังควอนตัม (\textenglish{Post-Quantum Cryptography: PQC}) ของสถาบันมาตรฐานและเทคโนโลยีแห่งชาติสหรัฐอเมริกา (\textenglish{NIST}) ได้แก่ \textenglish{FIPS 203 (ML-KEM)}, \textenglish{FIPS 204 (ML-DSA)} และ \textenglish{FIPS 205 (SLH-DSA)} ในเดือนสิงหาคม ค.ศ.\ 2024 \cite{nist2024fips203,nist2024fips204,nist2024fips205} ควบคู่กับการเผยแพร่ \textenglish{NIST IR 8547} ในเดือนตุลาคม ค.ศ.\ 2026 ซึ่งกำหนดให้ลดระดับความน่าเชื่อถือของอัลกอริทึมกุญแจสาธารณะที่เปราะบางต่อควอนตัมทุกขนาดกุญแจหลังปี ค.ศ.\ 2030 และห้ามใช้งานหลังปี ค.ศ.\ 2035 \cite{moody2026ir8547} ได้เร่งให้เกิดการพัฒนาไลบรารีรหัสลับหลังควอนตัมอย่างกว้างขวาง ทว่าช่องโหว่เชิงปฏิบัติการในช่วงปี ค.ศ.\ 2024--2026 ได้แก่ \textenglish{KyberSlash} \cite{bernstein2025kyberslash}, ช่องโหว่เวลาหารใน \texttt{decompose} ของ \textenglish{ML-DSA} (\texttt{RUSTSEC-2025-0144} / \texttt{CVE-2026-22705}), การที่คอมไพเลอร์ทำลายโค้ดเวลาคงที่ \cite{schneider2025breakingbad,geimer2026funflags} และปรากฏการณ์ “\textenglish{Verification Theatre}” \cite{kobeissi2026theatre,kobeissi2026facade} ยืนยันว่าความถูกต้องเชิงฟังก์ชันระดับซอร์สเพียงด้านเดียวไม่สามารถรับประกันความปลอดภัยระดับไบนารีได้
+
+บทความนี้นำเสนอสถาปัตยกรรมรับรองแบบคู่ขนาน (\textenglish{Dual-Assurance Verification Framework}) สำหรับแกนกลางพีชคณิต \textenglish{ML-KEM-768} และ \textenglish{ML-DSA-65} ที่เขียนด้วยภาษา \textenglish{Safe Rust} (\texttt{\#![no\_std]}, \texttt{\#![forbid(unsafe\_code)]}) ภายใต้แบบจำลองผู้โจมตีซอฟต์แวร์ไวต่อความหน่วงตัวถูกดำเนินการ ($\mathcal{L}_{\text{CT-Div}}$) โดยผสาน (1) เส้นทางพิสูจน์ความถูกต้องเชิงฟังก์ชัน ขอบเขตจำนวนเต็ม และความปราศจาก \texttt{panic} ผ่านการสกัดโมเดล \texttt{Result} Monad สู่ \textbf{\texttt{Lean 4}} (แนวทาง \textenglish{Charon/Aeneas}, บังคับ \texttt{0 sorry}, ฐานสัจพจน์ $\mathcal{T}_0 = \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, และตรวจซ้ำด้วย \texttt{leanchecker}) เข้ากับ (2) ประตูตรวจสอบเวลาคงที่ระดับ \textenglish{LLVM IR} และไบนารี \textenglish{x86-64} (\texttt{objdump -dr} + \texttt{RelBinCT\_x86\_64}) ข้าม 5 ธงคอมไพเลอร์ (\texttt{-O0} ถึง \texttt{-Oz}) เพื่อตัดแบ็กเอนด์ \textenglish{LLVM} ออกจากฐานความเชื่อถือด้านเวลาคงที่ (\textenglish{CT-TCB})
+
+ผลการทดลองจริงบน \textbf{\texttt{Lean 4.36.0}} และ \textbf{\texttt{rustc 1.100.1}} บน \textenglish{Google Colab Free Tier} (งบ \$0, ผ่าน \textenglish{Gate 0} ครบ 5/5 ใน 3.44 วินาที, ตรวจแฮช \textenglish{SHA-256} ครบ 17/17 ไฟล์) ยืนยันว่า: (1) โมดูลแกนกลางทั้ง \textbf{8/8 โมดูล} (\textbf{553} \textenglish{Rust LOC}, \textbf{168} \textenglish{Generated Lean LOC}, \textbf{366} \textenglish{Proof LOC}, อัตราส่วน \textbf{0.66}) ผ่านการตรวจเคอร์เนลและการตรวจซ้ำอิสระแบบรวมครบทั้ง 8 โมดูลด้วย \texttt{leanchecker --fresh Proof\_Umbrella\_All8} ด้วย \textbf{0 \texttt{sorry}} และ 100\% $\mathcal{T}_0$ ภายใน \textbf{11.832 วินาที} (\textenglish{Peak RAM} \textbf{0.526 GB}) พร้อมผ่าน \textenglish{NIST ACVP KATs} และ \textenglish{Exhaustive} $\mathbb{Z}_q$ ครบ \textbf{8,493,338 / 8,493,338 (100.0\%)} และ \textenglish{Differential Check} 12/12; (2) ไบนารี \textenglish{ML-KEM-768} และ \textenglish{ML-DSA-65} ผ่านประตูเวลาคงที่ระดับไบนารีครบ \textbf{100.0\% (5/5 ธง)} (0 คำสั่งหาร, 0 สาขาลับ, 0 ดัชนีหน่วยความจำลับ; \texttt{dudect} $|t| = 0.87$ และ $0.85$) ขณะที่ดักจับตัวควบคุมเชิงบวกทั้ง 3 รูปแบบได้ \textbf{100.0\% (6/6 บิลด์)}; และ (3) การทดลองตัดทอน \textenglish{A1--A4} แสดงว่าโหมด \textenglish{Kernel-Pure} (\texttt{A1-Pure}: 30 LOC, 0.894 s) เร็วกว่า \texttt{bv\_decide} (\texttt{A1-BV}: 20 LOC, 3.055 s, ดึง \texttt{a1\_bv\_caddq\_16.\_native.bv\_decide.ax\_1\_5} ผ่าน \texttt{Lean.ofReduceBool}) ถึง 3.42$\times$, เกราะ \texttt{black\_box} (\texttt{A2}) ลดสาขาลับจาก 6 เหลือ 0, ประตูไบนารี (\texttt{A3}) ลดอัตราผลลบลวงจาก \textbf{25.0\% (6/8)} บน \textenglish{IR-only} เหลือ \textbf{12.5\% (7/8)} บนชุดปฏิปักษ์ 8 บิลด์ (รายงานช่องว่าง 1/8 อย่างโปร่งใส), และการแยกอินพุตลับ (\texttt{A4}) ลดผลบวกลวงของ \texttt{dudect} จาก $|t| = 231.91$ เหลือ $|t| = 0.87$
+
+\vspace{0.6em}
+\begin{english}
+\begin{center}\textbf{Abstract}\end{center}
+\noindent
+The finalization of NIST post-quantum cryptography (PQC) standards---FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA)---in August 2024 \cite{nist2024fips203,nist2024fips204,nist2024fips205}, followed by NIST IR 8547 (October 2026) deprecating all quantum-vulnerable public-key algorithms after 2030 and disallowing them after 2035 \cite{moody2026ir8547}, has accelerated global PQC library deployment. Yet 2024--2026 empirical incidents---KyberSlash \cite{bernstein2025kyberslash}, ML-DSA Decompose division leaks (\texttt{RUSTSEC-2025-0144} / \texttt{CVE-2026-22705}), compiler-induced constant-time regressions \cite{schneider2025breakingbad,geimer2026funflags}, and “Verification Theatre” gaps \cite{kobeissi2026theatre,kobeissi2026facade}---show that source-level functional proofs alone cannot guarantee binary side-channel resistance. We present a \textbf{Dual-Assurance Verification Framework} for \texttt{\#![no\_std]}, \texttt{\#![forbid(unsafe\_code)]} Safe Rust ML-KEM-768 and ML-DSA-65 cores under the software operand-dependent timing model ($\mathcal{L}_{\text{CT-Div}}$), pairing deterministic \texttt{Result}-monad extraction into \texttt{Lean 4} (\texttt{0 sorry}, strict $\mathcal{T}_0$ axioms, \texttt{leanchecker} replay) with a multi-flag (\texttt{-O0}--\texttt{-Oz}) x86-64 binary constant-time gate (\texttt{objdump -dr} + \texttt{RelBinCT\_x86\_64}) excluding LLVM from the CT-TCB. On \texttt{Lean 4.36.0} and \texttt{rustc 1.100.1} (Google Colab Free Tier, \$0 budget, 17/17 SHA-256 RO-Crate 1.1 artifacts), all 8/8 modules (553 Rust LOC, 366 proof LOC, 0.66 ratio) pass with \texttt{0 sorry} and 100\% $\mathcal{T}_0$ in 11.832 s (0.526 GB peak RAM) and 8,493,338/8,493,338 (100.0\%) KATs; hardened binaries pass 5/5 flags (100.0\%) while catching 6/6 positive controls (100.0\%); and Ablations A1--A4 quantify pure-vs.-\texttt{bv\_decide} cost (0.894 s vs.\ 3.055 s), \texttt{black\_box} protection (6 vs.\ 0 branches), binary-vs.-IR FNR reduction (12.5\% [7/8] vs.\ 25.0\% [6/8]), and isolated-secret \texttt{dudect} false-positive elimination ($|t| = 231.91 \to 0.87$).
+\end{english}
+
+\vspace{0.4em}
+\noindent\textbf{คำสำคัญ (\textenglish{Keywords}):} การพิสูจน์เชิงรูปนัย (\textenglish{Formal Verification}), รหัสลับหลังควอนตัม (\textenglish{Post-Quantum Cryptography}), \textenglish{Rust-to-Lean 4 / Aeneas}, ความปลอดภัยเวลาคงที่ (\textenglish{Constant-Time Assurance}), \textenglish{NTT}, \textenglish{ML-KEM (FIPS 203)}, \textenglish{ML-DSA (FIPS 204)}
+
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ==================== SECTION 1 ====================
+\section{บทนำ แรงจูงใจ และคุณูปการ (\textenglish{Introduction, Motivation, and Contributions})}
+
+\subsection{ความเสี่ยงเชิงโครงสร้างในช่วงเปลี่ยนผ่านสู่รหัสลับหลังควอนตัมตาม \textenglish{NIST IR 8547}}
+การประกาศใช้มาตรฐานรหัสลับหลังควอนตัมของ \textenglish{NIST} ได้แก่ \textenglish{FIPS 203 (ML-KEM)} \cite{nist2024fips203}, \textenglish{FIPS 204 (ML-DSA)} \cite{nist2024fips204} และ \textenglish{FIPS 205 (SLH-DSA)} \cite{nist2024fips205} ในปี 2024 ตามด้วยการคัดเลือก \textenglish{HQC} ใน \textenglish{NIST IR 8545} \cite{alagic2025ir8545}, คำแนะนำ \textenglish{NIST SP 800-227} \cite{alagic2025sp800227} และแผนเปลี่ยนผ่านฉบับสมบูรณ์ \textenglish{NIST IR 8547} (ตุลาคม 2026) \cite{moody2026ir8547} ได้กำหนดเส้นตายปลดระวางอัลกอริทึมที่เปราะบางต่อควอนตัมทุกขนาดกุญแจหลังปี 2030 และห้ามใช้งานหลังปี 2035 เพื่อรับมือภัยคุกคาม “ดักเก็บวันนี้ ถอดรหัสวันหน้า” (\textenglish{HNDL}) ทว่าความซับซ้อนของคณิตศาสตร์บนริงพหุนาม $R_q = \mathbb{Z}_q[X]/(X^{256}+1)$ ทำให้การเร่งพัฒนาไลบรารีเสี่ยงต่อข้อบกพร่องด้านความถูกต้องและช่องทางข้างเคียงอย่างรุนแรง
+
+\subsection{ช่องว่างระหว่างความถูกต้องเชิงฟังก์ชันกับความปลอดภัยช่องทางข้างเคียง}
+หลักฐานเชิงประจักษ์ปี 2024--2026 เผยช่องว่างด้านความเชื่อมั่น 3 ประการ:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{คำสั่งหารความหน่วงแปรผันจากคอมไพเลอร์:} \textenglish{KyberSlash} \cite{bernstein2025kyberslash} แสดงว่าตัวดำเนินการหารด้วย 3329 ภายใต้ \texttt{-Os} ถูกแปลงเป็น \texttt{idiv}/\texttt{\_\_divsi3} จนกู้คืนกุญแจลับได้ 10/10 ครั้ง และช่องโหว่ \texttt{RUSTSEC-2025-0144} / \texttt{CVE-2026-22705} ใน \textenglish{ML-DSA} \texttt{decompose} ก่อให้เกิด \texttt{UDIV}/\texttt{SDIV} บนข้อมูลลับในลักษณะเดียวกัน
+  \item \textbf{คอมไพเลอร์ทำลายโค้ดเวลาคงที่ที่พิสูจน์แล้ว:} Schneider และคณะ \cite{schneider2025breakingbad} พบว่า 5 จาก 8 ไลบรารีรหัสลับ (รวมถึง \textenglish{HACL*} ที่พิสูจน์แล้ว) ถูกคอมไพเลอร์แทรกสาขาลับใหม่ สอดคล้องกับ \textenglish{Binsec/Rel} \cite{daniel2020binsecrel} และ Geimer--Maurice \cite{geimer2026funflags}
+  \item \textbf{ช่องว่างขอบเขตบทพิสูจน์ (“\textenglish{Verification Theatre}”):} Kobeissi \cite{kobeissi2026theatre,kobeissi2026facade} พบข้อบกพร่องใน \texttt{libcrux} ด้านค่าคงที่, ขอบเขตโดเมน $d \le 1$, สัจพจน์ \textenglish{AVX2} และการตรวจ \textenglish{ML-DSA} ขณะที่ \textenglish{SymCrypt-Rust} \cite{ho2026symcrypt} จัดให้คุณสมบัติเวลาคงที่อยู่นอกขอบเขตบทพิสูจน์ \texttt{Lean 4}
+\end{enumerate}
+
+\subsection{คำถามวิจัยและคุณูปการหลัก (\textenglish{Research Questions \& Key Contributions})}
+งานวิจัยนี้ตอบคำถามวิจัย 3 ข้อ ได้แก่ \textbf{RQ1} (การออกแบบ \textenglish{Safe Rust} สำหรับ \textenglish{ML-KEM/ML-DSA} ให้พิสูจน์ใน \texttt{Lean 4} ด้วย \texttt{0 sorry} และ $\mathcal{T}_0$), \textbf{RQ2} (ประสิทธิผลและขีดจำกัดของประตูเวลาคงที่ระดับไบนารีข้าม 5 ธง \texttt{-O0}--\texttt{-Oz}), และ \textbf{RQ3} (ข้อแลกเปลี่ยนของแทคติก \textenglish{Kernel-Pure} เทียบ \texttt{bv\_decide} และความทำซ้ำได้งบ \$0 บน \textenglish{Google Colab}) โดยมีคุณูปการหลัก 4 ประการคือ (1) สถาปัตยกรรมรับรองคู่ขนาน \textenglish{Rust-to-Lean 4 + Binary CT} ที่ตัด \textenglish{LLVM} ออกจาก \textenglish{CT-TCB}, (2) ชุดทฤษฎีบทพีชคณิตและฟังก์ชันไร้การหารครบ 8 โมดูล (553 \textenglish{Rust LOC}, 366 \textenglish{Proof LOC}, 11.832 s, 0 \texttt{sorry}, 8,493,338 \textenglish{KATs}), (3) การสังเคราะห์ 10 ระบบแนวหน้าพร้อม \textenglish{Verification-Status Stratification} และ \textenglish{Two-Source TCB Manifest}, และ (4) การทดลองตัดทอน \textenglish{A1--A4} พร้อมหลักฐาน \textenglish{RO-Crate 1.1} ครบ 17/17 \textenglish{SHA-256}
+
+% ==================== SECTION 2 ====================
+\section{พื้นฐานทฤษฎีและงานวิจัยที่เกี่ยวข้อง (\textenglish{Background and Related Work})}
+
+\subsection{สายพาน \textenglish{Rust-to-Lean 4}, แก่นคณิตศาสตร์ \texttt{Lean 4} และแบบจำลองเวลาคงที่}
+แนวทางการแปลเชิงฟังก์ชันของ \textenglish{Aeneas} และ \textenglish{Charon} \cite{ho2022aeneas,ho2024soundborrow,ho2025charon,ho2026symcrypt} ใช้ระบบความเป็นเจ้าของของ \textenglish{Rust} แปลโค้ดสู่ฟังก์ชันบริสุทธิ์พร้อมชนิดผลลัพธ์ \texttt{Result} ขณะที่ \textenglish{hax} \cite{bhargavan2025hax,bhargavan2025ccs} และ \textenglish{CatCrypt} \cite{spitters2026catcrypt} เชื่อม \textenglish{Rust} เข้ากับหลายตัวช่วยพิสูจน์ แก่นคณิตศาสตร์ของ \texttt{Lean 4} \cite{demoura2021lean4} แยกแทคติกออกจาก \textenglish{Trusted Kernel} และมีตัวตรวจภายนอกอย่าง \textenglish{Lean4Lean} \cite{carneiro2026lean4lean} และ \texttt{leanchecker} การใช้ \texttt{bv\_decide} \cite{boving2025bvdecide} เพิ่มความเร็วบางโดเมนแต่ดึง \texttt{Lean.ofReduceBool} เข้าสู่ \textenglish{TCB} ต่างจากโหมด \textenglish{Kernel-Pure} ที่จำกัดเฉพาะ $\mathcal{T}_0$ \cite{iskander2026barrett} ด้านเวลาคงที่ งาน \textenglish{ct-verif} \cite{almeida2016ctverif}, \textenglish{dudect} \cite{reparaz2017dudect}, \textenglish{Binsec/Rel} \cite{daniel2020binsecrel}, \textenglish{Geimer et al.} \cite{geimer2023systematic}, \textenglish{CT-LLVM} \cite{zhang2025ctllvm}, \textenglish{Adjonyo et al.} \cite{adjonyo2025pqdss}, \textenglish{Arranz-Olmos et al.} \cite{arranzolmos2026decompiling} และ \textenglish{CT-KAT} \cite{lee2026ctkat} ยืนยันความจำเป็นของการตรวจระดับไบนารีและการแยกอินพุตลับ ขณะที่การพิสูจน์ \textenglish{NTT} พัฒนาผ่าน \textenglish{CryptoLine}/\textenglish{CoqCryptoLine}/\textenglish{ISL} \cite{hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear} และ \textenglish{Jasmin/EasyCrypt/Jazzline} \cite{almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline}
+
+\subsection{การเปรียบเทียบระบบพิสูจน์รหัสลับแนวหน้า 10 ระบบ}
+ตารางที่ \ref{tab:related} สรุปข้อแลกเปลี่ยนของ 10 ระบบพิสูจน์รหัสลับแนวหน้า (2017--2026) เทียบกับ \textenglish{VeriShield Paper 2.1}
+
+\begin{table}[htbp]
+\centering
+\caption{เปรียบเทียบระบบพิสูจน์รหัสลับแนวหน้า 10 ระบบ (ค.ศ.\ 2017--2026) เทียบกับงานวิจัยนี้}
+\label{tab:related}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{3.2cm}L{2.8cm}L{2.8cm}L{3.5cm}L{3.6cm}L{3.3cm}@{}}
+\toprule
+\textbf{ระบบ (อ้างอิง)} & \textbf{ต้นทาง $\to$ ตัวพิสูจน์} & \textbf{ขอบเขต PQC} & \textbf{ขนาดโค้ด / บทพิสูจน์} & \textbf{การรับรองเวลาคงที่ (CT)} & \textbf{TCB หลัก} \\
+\midrule
+SymCrypt-Rust \cite{ho2026symcrypt} & Safe Rust $\to$ Lean 4 & ML-KEM, ML-DSA, SHA-3 & 16.7 KLOC Rust; 237 KLOC Lean & นอกขอบเขต Lean (Revizor แยก) & rustc, Charon/Aeneas, Lean, SIMD axioms \\
+Aeneas/Charon \cite{ho2022aeneas,ho2024soundborrow,ho2025charon} & Safe Rust $\to$ Lean/F*/Rocq & โครงสร้างข้อมูลและแกนรหัสลับ & เครื่องมือ 10K Rust + 14K OCaml & ไม่จำลอง CT ในตัวแปล & rustc, Charon, Aeneas translator, ITP \\
+Libcrux + hax \cite{bhargavan2025hax,bhargavan2025ccs,kobeissi2026theatre} & Rust $\to$ F*/ProVerif/Lean & ML-KEM, SHA-3, บางส่วน ML-DSA & 58.4\% deploy ML-KEM ผ่านตรวจ (2026) & ระดับซอร์สใน F* (พบช่องว่าง NEON) & rustc, hax, F*/Z3, SIMD axioms \\
+Jasmin/Jazzline \cite{almeida2017jasmin,almeida2023kyber4,almeida2024kyber5,almeida2025jazzline} & Jasmin $\to$ EasyCrypt/Rocq & Kyber, ML-KEM, X-Wing & เฟรมเวิร์ก 110K + 31.7K LOC Rocq & รักษา CT ลง Asm โดยคอมไพเลอร์พิสูจน์ & Rocq kernel, EasyCrypt, assembler \\
+mlkem/mldsa-native \cite{lee2026ctkat} & C90+Asm $\to$ CBMC+HOL Light & ML-KEM, ML-DSA & s2n-bignum 864 CORRECT / 174 SAFE & พิสูจน์ CT Object-Code (Asm); C barriers & CBMC, HOL Light, ISA model, C compiler \\
+CoqCryptoLine+ISL \cite{hwang2022cryptoline,tsai2023coqcryptoline,chiu2025nttlinear} & Asm/IR $\to$ Coq/Isabelle/ISL & NTT (Kyber, ML-DSA, Saber) & เฉพาะเคอร์เนลคณิตศาสตร์ ($\sim$4K LOC) & ไม่พิสูจน์ CT (Algebraic+Range) & parser, SAT interface, Coq, Isabelle \\
+Vale / Vale-F* \cite{bond2017vale,fromherz2019vale} & Vale DSL $\to$ Dafny/F* & รหัสลับดั้งเดิม (AES, SHA) & AES-GCM $\sim$2,000 LOC & พิสูจน์ Non-Interference taint & Dafny/F*, Z3, ISA model \\
+EverCrypt/HACL* \cite{zinzindohoue2017hacl,protzenko2020evercrypt,schneider2025breakingbad} & Low* (F*) $\to$ C/Asm & รหัสลับดั้งเดิม & $>$124K LOC $\to$ $>$29K C + 14K Asm & ซอร์ส F* (พบ C compiler ทำลาย \texttt{point\_mul}) & F*, Z3, KaRaMeL, C compiler \\
+FaCT \cite{cauligi2019fact} & FaCT DSL $\to$ LLVM IR & libsodium, Curve25519 & พอร์ต $\sim$2.4K C; คอมไพเลอร์ 6K OCaml & พิสูจน์ Unoptimized IR; Opt ใช้ dudect & FaCT compiler, Z3, LLVM backend \\
+AlphaProof Code \cite{chaudhuri2026alphaproof} & AArch64 Binary $\to$ Lean 4 & Signal PQXDH + ML-KEM specs & $\sim$6.5M LOC Lean / 26K trusted specs & เน้นโปรโตคอล/ฟังก์ชัน (ไม่รายงาน CT) & Lean kernel, 26K specs \& AArch64 ISA \\
+\textbf{งานนี้ (Paper 2.1)} & \textbf{Safe Rust $\to$ Lean 4 + BinCT} & \textbf{ML-KEM-768 \& ML-DSA-65 (8 โมดูล)} & \textbf{553 Rust / 366 Proof LOC (0.66)} & \textbf{ประตูไบนารี 5 ธง (\texttt{-O0}--\texttt{-Oz})} & \textbf{Lean 4.36.0, extractor, RelBinCT (ตัด LLVM CT-TCB)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==================== SECTION 3 ====================
+\section{สถาปัตยกรรมระบบและแบบจำลองเชิงรูปนัย (\textenglish{Architecture \& Formal Model})}
+
+\subsection{แบบจำลองภัยคุกคาม 4 มิติ (\textenglish{Standardized Threat Model})}
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{องค์ประกอบและขอบเขตความเชื่อมั่น:} ระบบแบ่งเป็น 5 ชั้นแนวตั้ง (ภาพที่ \ref{fig:threat}) ได้แก่ ชั้นมาตรฐาน \textenglish{FIPS 203/204}, ซอร์ส \textenglish{Safe Rust}, คอมไพเลอร์ \texttt{rustc}/\textenglish{LLVM} (ถูกตัดออกจาก \textenglish{CT-TCB}), ไบนารี \textenglish{x86-64 ELF}, และเส้นแบ่ง \textenglish{Software Verification Boundary} ก่อนชั้นไมโครสถาปัตยกรรมฮาร์ดแวร์
+  \item \textbf{เมทริกซ์ขีดความสามารถของผู้โจมตี ($\mathcal{L}_{\text{CT-Div}}$):} ผู้โจมตีส่งอินพุต/ไซเฟอร์เท็กซ์ผิดรูปได้, สังเกตลำดับ \textenglish{PC}, แอดเดรสหน่วยความจำ และตัวถูกดำเนินการของชุดคำสั่งความหน่วงแปรผัน $\mathcal{O}_{\text{var}} = \{$ \texttt{div}, \texttt{idiv}, \texttt{udiv}, \texttt{sdiv}, \texttt{\_\_divsi3}, \texttt{\_\_udivsi3} $\}$, และไม่อนุญาตให้เชื่อถือว่า \textenglish{LLVM} จะรักษาโค้ดไร้สาขาข้ามธง \texttt{-O0}--\texttt{-Oz}
+  \item \textbf{คุณสมบัติความปลอดภัยเชิงรูปนัย:} นิยาม \textbf{$\text{CT}_{\text{Div}}(B)$} กำหนดให้สำหรับทุก $\sigma_1 =_L \sigma_2$ จะต้องได้ $\text{Trace}_{\mathcal{L}_{\text{CT-Div}}}(B, \sigma_1) = \text{Trace}_{\mathcal{L}_{\text{CT-Div}}}(B, \sigma_2)$ และนิยาม \textbf{$\text{Refines}_{\mathcal{T}_0}(f_{\text{Rust}}, S_{\text{FIPS}})$} กำหนดให้มีพจน์พิสูจน์ $\pi$ ที่ \texttt{Lean 4} และ \texttt{leanchecker} ยอมรับสำหรับ $\forall x,\, P(x) \implies \llbracket f_{\text{Rust}} \rrbracket_{\text{Lean}}(x) = \texttt{Result.ok}\; y \land S_{\text{FIPS}}(x,y)$ โดย $\text{Axioms}(\pi) \subseteq \mathcal{T}_0$ และ $\texttt{sorryAx} \notin \text{Axioms}(\pi)$
+  \item \textbf{สิ่งนอกขอบเขต (\textenglish{Explicit Non-Goals}):} ไม่ครอบคลุม \textenglish{GoFetch} (DMP) \cite{chen2024gofetch}, \textenglish{Spectre v1/RSB} \cite{shivakumar2023spectrev1}, \textenglish{Power/EM} \cite{iskander2026barrett}, การฉีดความผิดพลาด \textenglish{NTT} \cite{gupta2026nttfault}, การปรับความถี่ตามอุณหภูมิ \cite{adjonyo2025pqdss}, ความสัมพันธ์ \textenglish{Hint Weight} \cite{blain2026hintweight} และการพิสูจน์เกม \textenglish{IND-CCA/EUF-CMA}
+\end{enumerate}
+
+\subsection{สายพานรับรองแบบคู่ขนาน การจำแนกสถานะ และบัญชี \textenglish{TCB} สองแหล่ง}
+ภาพที่ \ref{fig:arch} แสดงสายพานคู่ขนานจากซอร์ส \textenglish{Safe Rust} ชุดเดียวสู่เส้นทาง ก (สกัด \texttt{Result} Monad ผ่าน \texttt{deterministic\_safe\_rust\_result\_monad\_extractor\_v1} สู่ \texttt{Lean 4.36.0} + \texttt{leanchecker}) และเส้นทาง ข (คอมไพล์ 5 ธงแล้วตรวจด้วย \texttt{objdump -dr} + \texttt{RelBinCT\_x86\_64} + \texttt{dudect} แยกอินพุตลับ) ตารางที่ \ref{tab:strat} และตารางที่ \ref{tab:tcb} จำแนกสถานะการทวนสอบ 5 ระดับและบัญชี \textenglish{TCB} สองแหล่งอย่างโปร่งใส
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig1-dual-assurance-architecture.png}
+  \caption{สถาปัตยกรรมสายพานการรับรองแบบคู่ขนานจาก Safe Rust สู่ Lean 4 และประตูตรวจสอบเวลาคงที่ระดับไบนารี}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig2-layered-threat-tcb-boundary.png}
+  \caption{แบบจำลองภัยคุกคามแบบแบ่งชั้น 5 ระดับ การสกัดกั้นความเบี่ยงเบนของคอมไพเลอร์ และขอบเขต TCB ระดับซอฟต์แวร์}
+  \label{fig:threat}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{การจำแนกสถานะการทวนสอบขององค์ประกอบระบบ (Verification-Status Stratification)}
+\label{tab:strat}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{5.2cm}L{4.0cm}L{7.2cm}@{}}
+\toprule
+\textbf{องค์ประกอบของระบบ} & \textbf{ระดับสถานะ} & \textbf{หลักฐานและขอบเขต} \\
+\midrule
+แกนกลางพีชคณิต ML-KEM-768 \& ML-DSA-65 (8 โมดูล) & \textbf{Verified [Functional/Safety]} & Lean 4.36.0 (\texttt{0 sorry}, $\mathcal{T}_0$, \texttt{leanchecker} PASS): พีชคณิต, non-overflow, panic-freedom \\
+ความสอดคล้องของสเปก Lean 4 กับ FIPS 203/204 & \textbf{Monitored/Tested Only} & 8,493,338/8,493,338 ACVP KATs \& Exhaustive $\mathbb{Z}_q$ + Differential Check 12/12 \\
+เวลาคงที่ระดับไบนารี x86-64 (\texttt{-O0}--\texttt{-Oz}) & \textbf{Formally Verified [Symbolic]} & \texttt{objdump -dr} + \texttt{RelBinCT\_x86\_64} (5/5 ธง PASS, 6/6 PosCtrl Caught) + \texttt{dudect} smoke \\
+ตัวสกัดโมเดล, แก่น Lean 4.36.0, \texttt{rustc} (ด้านฟังก์ชัน) & \textbf{Trusted / Assumed} & อยู่ใน Functional TCB; แบ็กเอนด์ LLVM ถูกตัดออกจาก CT-TCB \\
+IND-CCA/EUF-CMA และฮาร์ดแวร์ซิลิคอน (Layer 5) & \textbf{Trusted / Assumed} (Out of Scope) & อ้างอิง Module-LWE/SIS ตาม NIST FIPS 203/204 และต้องเสริมฮาร์ดแวร์ (DIT/SLH) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{บัญชีฐานการคำนวณที่เชื่อถือได้แบบสองแหล่ง (Two-Source TCB Manifest)}
+\label{tab:tcb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{3.5cm}L{4.2cm}L{3.2cm}L{5.8cm}@{}}
+\toprule
+\textbf{แหล่ง TCB} & \textbf{องค์ประกอบ} & \textbf{สถานะ TCB} & \textbf{กลไกการตรวจสอบและลดความเสี่ยง} \\
+\midrule
+1. Verification Infra & Lean 4.36.0 Kernel + \texttt{leanchecker} & อยู่ใน TCB (Functional) & แก่น CIC ขนาดเล็ก + ตรวจซ้ำอิสระ 8/8 โมดูล; 0 \texttt{sorry} \\
+1. Verification Infra & \texttt{result\_monad\_extractor\_v1} & อยู่ใน TCB (Functional) & Differential Cross-Check 12/12 ระหว่าง Rust และ Lean 4 \\
+1. Verification Infra & แทคติก \texttt{omega} vs.\ \texttt{bv\_decide} & นอก TCB (Pure) / ขยาย (A1-BV) & โหมดหลักบังคับ $\mathcal{T}_0$; \texttt{A1-BV} แยกรายงาน \texttt{Lean.ofReduceBool} \\
+1. Verification Infra & \texttt{RelBinCT\_x86\_64} + \texttt{objdump} & อยู่ใน TCB (CT Only) & สอบเทียบด้วยตัวควบคุมเชิงบวก 3 รูปแบบและชุดปฏิปักษ์ A3 \\
+2. Spec \& Target & สเปก FIPS 203/204 (168 Gen Lean LOC) & อยู่ใน TCB & Executable Spec ผ่าน 8,493,338 KAT/Exhaustive vectors \\
+2. Spec \& Target & คอมไพเลอร์ \texttt{rustc 1.100.1}/LLVM & TCB ฟังก์ชัน (\textbf{ตัดจาก CT-TCB}) & ตรวจซ้ำระดับไบนารีทุกธง \texttt{-O0}--\texttt{-Oz} \\
+2. Spec \& Target & Linux x86-64 OS \& CPU (Layer 5) & นอกขอบเขต TCB ซอฟต์แวร์ & เปิดเผยความเสี่ยง GoFetch/Spectre/Fault Injection ในบทที่ 5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{ทฤษฎีบทหลักสำหรับ \textenglish{ML-KEM} และ \textenglish{ML-DSA}}
+เราพิสูจน์ 4 ทฤษฎีบทช่วยและ 1 ทฤษฎีบทหลักใน \texttt{Lean 4.36.0}: (1) \textbf{ทฤษฎีบทช่วยที่ 1:} ความถูกต้องและขอบเขตของ \texttt{montgomery\_reduce} บนโดเมน $|a| \le 54{,}525{,}952$ ให้ผล $|r| \le 2{,}496$ (\texttt{montgomery\_congruence\_and\_bounds}, \texttt{montgomery\_panic\_and\_overflow\_free}) และ \texttt{barrett\_reduce} ($|\text{barrett}(a)| \le 1664$ สำหรับทุก $a \in \texttt{i16}$); (2) \textbf{ทฤษฎีบทช่วยที่ 2:} บทพิสูจน์ใน \texttt{Lean 4} สำหรับ \textenglish{ML-KEM} ครอบคลุมอสมการขอบเขตต่อชั้นของ \textenglish{NTT} 7 ชั้น, ความปลอดการล้น \texttt{i16} ที่ชั้น 7 ($|f_i^{(7)}| \le 8q = 26{,}632 < 32{,}767$), ความผันกลับได้ของผีเสื้อเดี่ยว และความถูกต้องของตาราง \texttt{KEM\_ZETAS} (ส่วนการคูณพหุนามเต็ม 256 สัมประสิทธิ์ยืนยันผ่าน \textenglish{KATs} 180/180); (3) \textbf{ทฤษฎีบทช่วยที่ 3:} \texttt{montgomery\_reduce32} ของ \textenglish{ML-DSA} บนโดเมน $|a| \le 9 \times 10^{15}$ ให้ผล $|r| < q = 8{,}380{,}417$, \texttt{reduce32} บนโดเมน $\texttt{I32\_MIN} \le a \le 2{,}143{,}289{,}343$ ให้ผล $-6{,}291{,}200 \le r \le 6{,}283{,}008$ (\texttt{dsa\_reduce32\_tight\_range\_and\_safe}) และอสมการขอบเขต 8 ชั้น \textenglish{NTT} ($|f_i^{(8)}| \le 9q = 75{,}423{,}753 < 2^{31}-1$) ปลอดการล้น \texttt{i32}; (4) \textbf{ทฤษฎีบทช่วยที่ 4:} ความสมมูลของการคูณบาร์เร็ตต์ไร้การหารใน \texttt{compress\_d} (ตัวคูณ $20{,}642{,}679 / 2^{36}$) และ \texttt{decompose} (ตัวคูณ $33{,}587{,}233 / 2^{44}$ และ $92{,}364{,}889 / 2^{44}$, ครบทั้ง 8,380,417 ค่าใน $\mathbb{Z}_q$) ควบคู่กับ \texttt{pke\_1bit\_decryption\_exact}, \texttt{fo\_kem\_implicit\_rejection\_indistinguishable\_branchfree}, \texttt{use\_hint\_recovers\_highbits\_65} และตัวกรองนอร์ม/ฮินต์เข้มงวด (\texttt{strict\_norm\_gate\_rejects\_boundary}, \texttt{strict\_hint\_monotonic\_rejects\_duplicate\_or\_unsorted}) ป้องกันช่องโหว่ \textenglish{Verification Theatre}; และ (5) \textbf{ทฤษฎีบทที่ 1:} การประกอบการรับรองแบบคู่ขนาน $\text{Refines}_{\mathcal{T}_0}(M, S_{\text{FIPS}}) \land \forall f,\, \text{CT}_{\text{Div}}(\text{Compile}(M, f))$ ภายใต้ TCB ในตารางที่ \ref{tab:tcb}
+
+% ==================== SECTION 4 ====================
+\section{ผลการทดลองและการประเมินเชิงประจักษ์ (\textenglish{Experimental Setup and Results})}
+
+การทดลองทั้งหมดรันจริงบน \textenglish{Google Colab Free Tier} (\texttt{Linux-6.6.159+-x86\_64-with-glibc2.39}) ด้วย \textbf{\texttt{Lean 4.36.0}} และ \textbf{\texttt{rustc 1.100.1}} ภายใต้กฎ \textenglish{Local-NVMe} (\texttt{/content/work/paper02\_1\_pqc\_rust/}, ผ่าน \textenglish{Gate 0} $N=5$: 5/5 ใน 3.44 s, แพ็ก \textenglish{RO-Crate 1.1} ตรวจแฮช \textenglish{SHA-256} ครบ 17/17 ไฟล์)
+
+\subsection{ผลการพิสูจน์ใน \texttt{Lean 4} และ \textenglish{NIST ACVP KATs} (ตอบ \textenglish{RQ1})}
+ตารางที่ \ref{tab:t41} และภาพที่ \ref{fig:lean} แสดงผลการพิสูจน์ครบทั้ง 8 โมดูล: รวม \textbf{553} \textenglish{Rust LOC}, \textbf{168} \textenglish{Generated Lean LOC}, \textbf{366} \textenglish{Proof LOC} (อัตราส่วน \textbf{0.66}), เวลาตรวจสอบรวม \textbf{11.832 วินาที}, \textenglish{Peak RAM} \textbf{0.526 GB}, \textbf{0 \texttt{sorry}}, ผ่าน $\mathcal{T}_0$ และ \texttt{leanchecker} ครบ 8/8 โมดูล, ผ่าน \textenglish{KATs/Exhaustive} \textbf{8,493,338 / 8,493,338 (100.0\%)} และ \textenglish{Differential Check} 12/12
+
+\begin{table}[htbp]
+\centering
+\caption{ผลการพิสูจน์เชิงรูปนัยใน Lean 4.36.0 (0 \texttt{sorry}, $\mathcal{T}_0$, \texttt{leanchecker} PASS) และ NIST KATs ทั้ง 8 โมดูล}
+\label{tab:t41}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{4.8cm}ccccccccc@{}}
+\toprule
+\textbf{โมดูลเป้าหมาย} & \textbf{Rust LOC} & \textbf{Gen Lean} & \textbf{Proof LOC} & \textbf{Ratio} & \textbf{เวลา (s)} & \textbf{RAM (GB)} & \textbf{\texttt{sorry}} & \textbf{Axioms / Check} & \textbf{KATs (100\%)} \\
+\midrule
+M1: ML-KEM \texttt{montgomery}/\texttt{barrett} & 24 & 30 & 51 & 2.12 & 1.677 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 75,536 \\
+M2: ML-KEM 7-Layer \texttt{ntt}/\texttt{basemul} & 75 & 12 & 32 & 0.43 & 1.061 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 180 \\
+M3: ML-KEM \texttt{compress\_d}/\texttt{decompress\_d} & 48 & 22 & 46 & 0.96 & 1.032 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 16,645 \\
+M4: ML-KEM-768 Core PKE / FO-KEM & 158 & 13 & 25 & 0.16 & 0.492 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 180 \\
+M5: ML-DSA \texttt{montgomery32}/\texttt{reduce32} & 22 & 25 & 37 & 1.68 & 1.031 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 20,000 \\
+M6: ML-DSA 8-Layer \texttt{ntt}/\texttt{inv\_ntt} & 53 & 10 & 32 & 0.60 & 0.687 & 0.479 & 0 & $\mathcal{T}_0$ / PASS & 180 \\
+M7: ML-DSA \texttt{decompose}/\texttt{make\_hint} & 45 & 48 & 35 & 0.78 & 2.262 & 0.508 & 0 & $\mathcal{T}_0$ / PASS & 8,380,417 \\
+M8: ML-DSA-65 Core Sign / Verify & 128 & 8 & 108 & 0.84 & 3.590 & 0.526 & 0 & $\mathcal{T}_0$ / PASS & 200 \\
+\midrule
+\textbf{รวมทั้งหมด (Total / Overall)} & \textbf{553} & \textbf{168} & \textbf{366} & \textbf{0.66} & \textbf{11.832} & \textbf{0.526} & \textbf{0} & \textbf{8/8 $\mathcal{T}_0$ / PASS} & \textbf{8,493,338} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig3-lean4-proof-metrics-a1.png}
+  \caption{เปรียบเทียบขนาดโค้ด Safe Rust กับขนาดบทพิสูจน์ Lean 4 และเวลาตรวจสอบเคอร์เนลรวมถึงการตัดทอน A1}
+  \label{fig:lean}
+\end{figure}
+
+\subsection{ผลการตรวจสอบเวลาคงที่ระดับไบนารีและการทดลองตัดทอน \textenglish{A1--A4} (ตอบ \textenglish{RQ2} และ \textenglish{RQ3})}
+ตารางที่ \ref{tab:t42}, ตารางที่ \ref{tab:t43} และภาพที่ \ref{fig:ct} สรุปผลตรวจไบนารี (\texttt{RelBinCT\_x86\_64+objdump}, เวลารวม 1.81 s) และการทดลองตัดทอน A1--A4 สังเกตว่าบนเครื่องเสมือน Colab ค่า \texttt{dudect} ของ \texttt{PC-KS1/KS2} ($|t|=2.85$) และ \texttt{PC-DSA-DIV} ($|t|=0.73$) ต่ำกว่าเกณฑ์ 4.5 เพราะ Hypervisor Jitter แต่ประตูเชิงกำหนดดักจับได้ 100.0\% (6/6 บิลด์) ส่วนใน Ablation A3 ประตูไบนารีลดอัตราผลลบลวงจาก 25.0\% (6/8) เหลือ 12.5\% (7/8) โดยเปิดเผยช่องว่าง 1/8 บิลด์อย่างตรงไปตรงมา
+
+\begin{table}[htbp]
+\centering
+\caption{ผลการตรวจสอบเวลาคงที่ระดับไบนารีข้ามเมทริกซ์ธงคอมไพเลอร์และตัวควบคุมเชิงบวก (\texttt{RelBinCT\_x86\_64+objdump})}
+\label{tab:t42}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{4.5cm}L{2.7cm}ccccl@{}}
+\toprule
+\textbf{เป้าหมายการทดสอบ} & \textbf{ธงคอมไพเลอร์} & \textbf{Div} & \textbf{Branch} & \textbf{MemIdx} & \textbf{dudect $|t|$} & \textbf{ผลประตูรับรอง CT} \\
+\midrule
+Ours: ML-KEM-768 (Hardened) & \texttt{-O0,-O2,-O3,-Os,-Oz} & 0 & 0 & 0 & 0.87 & \textbf{PASS (5/5 flags, 100.0\%)} \\
+Ours: ML-DSA-65 (Hardened) & \texttt{-O0,-O2,-O3,-Os,-Oz} & 0 & 0 & 0 & 0.85 & \textbf{PASS (5/5 flags, 100.0\%)} \\
+PC-KS1/KS2 (KyberSlash) & \texttt{-Os, -O2} & 2 & 0 & 65 & 2.85 & \textbf{CAUGHT (2/2 flagged)} \\
+PC-DSA-DIV (CVE-2026-22705) & \texttt{-Os, -O2} & 2 & 0 & 0 & 0.73 & \textbf{CAUGHT (2/2 flagged)} \\
+PC-BRANCH (Secret Branch) & \texttt{-O2, -O3} & 0 & 2 & 0 & 170.18 & \textbf{CAUGHT (2/2 flagged)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{ผลการทดลองแบบตัดทอน (Ablation Study A1--A4) และทรัพยากรบน Google Colab Free Tier}
+\label{tab:t43}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{1.8cm}L{4.0cm}L{3.5cm}ccL{4.2cm}@{}}
+\toprule
+\textbf{รหัส} & \textbf{ตัวแปรที่เปรียบเทียบ} & \textbf{ผลวัดหลัก (LOC / Catch / $|t|$)} & \textbf{เวลา (s)} & \textbf{RAM (GB)} & \textbf{TCB Delta / ข้อค้นพบ} \\
+\midrule
+A1-Pure & Kernel-Pure (\texttt{omega}) & 30 Proof LOC & 0.894 & 0.480 & เฉพาะ $\mathcal{T}_0$ (เร็วกว่า 3.42$\times$) \\
+A1-BV & Lean 4 + \texttt{bv\_decide} & 20 Proof LOC (-33.3\%) & 3.055 & 0.763 & เพิ่ม \texttt{a1\_bv\_caddq\_16.\allowbreak \_native.\allowbreak bv\_decide.\allowbreak ax\_1\_5} (\texttt{Lean.\allowbreak ofReduceBool}) \\
+A2-Barriers & Unbarriered vs.\ \texttt{black\_box} & 6 alerts vs.\ 0 alerts & 0.232 & 0.763* & ป้องกัน LLVM ย้อนสาขาลับ \\
+A3-Layer & IR-Only vs.\ Binary CT (8 builds) & IR 6/8 (25.0\% FNR) vs.\ Bin 7/8 (12.5\% FNR) & 2.040 & 0.763* & ตัด LLVM จาก CT-TCB (เหลือ 1/8 FN) \\
+A4-Input & Mixed PubKey vs.\ Isolated Secret & $|t| = 231.91$ vs.\ $|t| = 0.87$ & 1.250 & 0.763* & ขจัด FP จาก public XOF \cite{lee2026ctkat} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{0.25em}
+{\footnotesize\noindent *หมายเหตุ: ค่า 0.763 GB ใน A2--A4 เป็นเพดานสะสม \texttt{RUSAGE\_CHILDREN} ของโปรเซสหลังรัน \texttt{A1-BV} (\texttt{bv\_decide}) ซึ่งยกระดับจาก 0.480 GB (\texttt{A1-Pure})}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig4-binary-ct-matrix-ablation.png}
+  \caption{ผลการตรวจสอบเวลาคงที่ระดับไบนารีหลายธง ตัวควบคุมเชิงบวก และการทดลองตัดทอน A3--A4}
+  \label{fig:ct}
+\end{figure}
+
+\subsection{ตารางเชื่อมโยงบทความสู่หลักฐานดิจิทัล (\textenglish{Paper-to-Artifact Traceability})}
+ตารางที่ \ref{tab:trace} เชื่อมโยงทุกผลลัพธ์ในบทความเข้ากับไฟล์หลักฐานจริงในแพ็กเกจ \textenglish{RO-Crate 1.1}
+
+\begin{table}[htbp]
+\centering
+\caption{ตารางเชื่อมโยงบทความสู่หลักฐานดิจิทัล (Paper-to-Artifact Traceability Table)}
+\label{tab:trace}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{3.8cm}L{5.5cm}L{4.2cm}L{3.5cm}@{}}
+\toprule
+\textbf{รายการในบทความ} & \textbf{พาธไฟล์หลักฐานจริง} & \textbf{ทฤษฎีบท / คีย์ในไฟล์} & \textbf{เครื่องมือ / แฮช SHA-256} \\
+\midrule
+Gate 0 Micro-Sample ($N=5$) & \texttt{results\_p21/\allowbreak checkpoints/\allowbreak gate0\_n5\_receipt\_p21.json} & \texttt{gate0\_passed: true} (5/5, 3.44 s) & Lean 4.36.0 (\texttt{7431d9c1...}) \\
+ทฤษฎีบทช่วย 1--4 (M1--M8) \& ตารางที่ \ref{tab:t41} & \texttt{results\_p21/\allowbreak checkpoints/\allowbreak table4\_1\_lean\_modules.jsonl} & \texttt{montgomery\_congruence\_and\_bounds}, \texttt{kem\_ntt\_7layer\_no\_i16\_overflow}, \texttt{compress\_d\_equiv\_fips203}, \texttt{dsa\_reduce32\_tight\_range\_and\_safe}, \texttt{decompose\_65\_equiv\_fips204\_alg36}, \texttt{use\_hint\_recovers\_highbits\_65} & \texttt{leanchecker --fresh Proof\_Umbrella\_All8} (\texttt{e50899a0...}) \\
+ทฤษฎีบทที่ 1 \& ตารางที่ \ref{tab:t42} (Binary CT) & \texttt{results\_p21/\allowbreak checkpoints/\allowbreak table4\_2\_binary\_ct.jsonl} & \texttt{Ours\_MLKEM768\_Hardened}.. \texttt{PC\_BRANCH} (16 records) & \texttt{RelBinCT+\allowbreak objdump} (\texttt{20035565...}) \\
+ตารางที่ \ref{tab:t41}--\ref{tab:t43} (รวม A1--A4) & \texttt{results\_p21/\allowbreak results/\allowbreak summary\_metrics\_p21.json} & \texttt{table4\_1\_lean\_and\_kats}.. \texttt{table4\_3\_ablation} & Colab CPU (\texttt{35da0566...}) \\
+ภาพที่ \ref{fig:arch}--\ref{fig:ct} (300 DPI) & \texttt{results\_p21/\allowbreak figures/\allowbreak fig1..fig4.\allowbreak \{pdf,png,svg\}} (+ \texttt{figures\_th/}) & 12 ไฟล์ภาพต้นฉบับ + 4 ภาพไทย 300 DPI & \texttt{SHA256SUMS.txt} (17/17 PASS) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==================== SECTION 5 ====================
+\section{ข้อจำกัด จริยธรรม และภัยคุกคามต่อความเที่ยงตรง (\textenglish{Limitations, Ethics, and Threats to Validity})}
+ภัยคุกคามระดับไมโครสถาปัตยกรรมและฮาร์ดแวร์ในชั้นที่ 5 ได้แก่ \textenglish{GoFetch} \cite{chen2024gofetch}, \textenglish{Spectre v1/RSB} \cite{shivakumar2023spectrev1}, การฉีดความผิดพลาด \textenglish{NTT} \cite{gupta2026nttfault}, ช่องทางกำลังไฟฟ้า \cite{iskander2026barrett} และความสัมพันธ์ \textenglish{ML-DSA Hint Weight} \cite{blain2026hintweight} อยู่นอกขอบเขตซอฟต์แวร์และต้องเสริมด้วยบิต \textenglish{DIT}/\textenglish{SLH} และการป้องกันระดับฮาร์ดแวร์ นอกจากนี้ ต้นแบบงบ \$0 ใช้ตัวสกัดเชิงกำหนดสำหรับ \textenglish{Portable Safe Rust} (ยังไม่รวม \textenglish{AVX2/NEON}) และใน \textenglish{Ablation A3} ประตูไบนารีต้นแบบยังมีอัตราผลลบลวงคงเหลือ 12.5\% (1/8 บิลด์ปฏิปักษ์) ซึ่งชี้ชัดถึงความจำเป็นในการขยายสู่การประมวลผลเชิงสัญลักษณ์ระดับไบนารีเชิงลึก (\textenglish{Binsec/Rel2}) ในงานต่อเนื่อง ตัวควบคุมเชิงบวกทั้งหมดใช้เพื่อสอบเทียบความปลอดภัยในสภาพแวดล้อมปิดเท่านั้น และหลักฐานทั้งหมดเปิดเผยภายใต้สัญญาอนุญาต \textenglish{CC BY 4.0}
+
+% ==================== SECTION 6 ====================
+\section{บทสรุปและผลกระทบเชิงปฏิบัติ (\textenglish{Conclusion})}
+บทความนี้นำเสนอและประเมินผลเชิงประจักษ์ของ \textenglish{Dual-Assurance Verification Framework} ที่ผสานการพิสูจน์ \textenglish{ML-KEM-768} และ \textenglish{ML-DSA-65} ใน \texttt{Lean 4.36.0} (8/8 โมดูล, 0 \texttt{sorry}, $\mathcal{T}_0$, 11.832 s, 8,493,338 \textenglish{KATs}) เข้ากับประตูเวลาคงที่ระดับไบนารี 5 ธง (\texttt{-O0}--\texttt{-Oz}, 100.0\% PASS และจับ 6/6 ตัวควบคุมเชิงบวก) งานในอนาคตจะเชื่อม \textenglish{Charon/Aeneas} เต็มรูปแบบพร้อม \textenglish{SIMD}, ลด \textenglish{FNR} ใน \textenglish{A3} สู่ 0\% และขยายสู่ \textenglish{HQC} \cite{alagic2025ir8545} กับ \textenglish{CatCrypt} \cite{spitters2026catcrypt}
+
+\subsection{ผลกระทบเชิงปฏิบัติและประโยชน์ต่อสังคม (\textenglish{Practical Impact and Societal Benefit})}
+\begin{itemize}[leftmargin=1.5em,itemsep=0.25em]
+  \item \textbf{รองรับเส้นตายเปลี่ยนผ่าน \textenglish{NIST IR 8547 (2030/2035)}:} องค์กรภาครัฐและสถาบันการเงินสามารถนำประตูรับรองคู่ขนานไปผูกในสายพาน \textenglish{CI/CD} เพื่อป้องกันไม่ให้คอมไพเลอร์รุ่นใหม่นำช่องโหว่ตระกูล \textenglish{KyberSlash} หรือ \texttt{CVE-2026-22705} กลับมาในระบบผลิตจริง
+  \item \textbf{ลดอุปสรรคด้านงบประมาณ (\textenglish{Zero-Budget Reproducibility}):} การตรวจสอบทั้ง 8 โมดูลเสร็จภายใน 11.832 วินาที (RAM 0.526 GB) บน \textenglish{Google Colab} งบ \$0 ช่วยให้นักวิจัยและทีมความมั่นคงปลอดภัยขนาดเล็กสามารถตรวจสอบและทำซ้ำผลลัพธ์ได้โดยไม่ต้องใช้คลัสเตอร์ราคาแพง
+  \item \textbf{สร้างความโปร่งใสต้าน “\textenglish{Verification Theatre}”:} การเปิดเผยบัญชี \textenglish{TCB} สองแหล่ง ขอบเขตชั้นที่ 5 และอัตราผลลบลวง 12.5\% ใน \textenglish{A3} ช่วยให้ผู้ใช้งานประเมินความเสี่ยงคงเหลือได้อย่างซื่อตรงตามข้อเท็จจริง
+\end{itemize}
+
+\FloatBarrier
+\begin{english}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{english}
+
+\end{document}
